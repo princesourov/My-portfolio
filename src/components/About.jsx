@@ -3,8 +3,8 @@ import { FiLayers, FiDatabase, FiCode, FiArrowRight } from "react-icons/fi";
 import { Resume } from "./Common";
 
 const stack = [
-  [FiCode, "Languages", "Kotlin, Java, JavaScript, C"],
-  [FiLayers, "Android", "XML, MVVM, Hilt, ViewModel, Material Design"],
+  [FiCode, "Languages", "Kotlin, Java, JavaScript, C, C++, Python"],
+  [FiLayers, "Android", "XML, MVVM, Hilt, BaseFragment, Lottie, KMP, UI/UX, ViewModel, Material Design"],
   [FiDatabase, "Data & APIs", "Room, Firestore, Realtime Database, Retrofit"],
 ];
 
