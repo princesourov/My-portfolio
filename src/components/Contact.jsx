@@ -1,21 +1,30 @@
-import { useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { FiArrowUpRight, FiCheck, FiCopy } from "react-icons/fi";
-import { email } from "../data/data";
+import { emails } from "../data/data";
 
 export default function Contact() {
-  const address = useRef(null);
-  const [status, setStatus] = useState("");
-  async function copyEmail() {
+  const [copied, setCopied] = useState("");
+  const [manual, setManual] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => setCopied(""), 3000);
+    return () => clearTimeout(timer);
+  }, [copied]);
+
+  async function copyEmail(email, index) {
     try {
       await navigator.clipboard.writeText(email);
-      setStatus("Email copied");
+      setManual(false);
+      setCopied(email);
     } catch {
       const range = document.createRange();
-      range.selectNodeContents(address.current);
+      range.selectNodeContents(document.getElementById("email-" + index));
       const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      setStatus("Select and copy the address above");
+      setCopied("");
+      setManual(true);
     }
   }
 
@@ -28,14 +37,26 @@ export default function Contact() {
         </h2>
         <p>Open to Android internships and freelance projects.</p>
         <div className="contact-actions">
-          <a href={"mailto:" + email} className="button primary" title="Open your email app">
-            <span ref={address}>{email}</span> <FiArrowUpRight aria-hidden />
-          </a>
-          <button className="button secondary" onClick={copyEmail}>
-            {status === "Email copied" ? <FiCheck aria-hidden /> : <FiCopy aria-hidden />} Copy email
-          </button>
+          {emails.map((email, index) => (
+            <div className={"email-pill " + (index === 0 ? "primary" : "secondary")} key={email}>
+              <a href={"mailto:" + email} title="Open your email app">
+                <span id={"email-" + index}>{email}</span>
+                <FiArrowUpRight aria-hidden />
+              </a>
+              <button
+                type="button"
+                title="Copy email"
+                aria-label={"Copy " + email}
+                onClick={() => copyEmail(email, index)}
+              >
+                {copied === email ? <FiCheck aria-hidden /> : <FiCopy aria-hidden />}
+              </button>
+            </div>
+          ))}
         </div>
-        <div role="status">{status}</div>
+        <div role="status">
+          {manual ? "Select and copy the address above" : copied && "Email copied"}
+        </div>
       </div>
     </section>
   );

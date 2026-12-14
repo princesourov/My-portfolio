@@ -553,7 +553,7 @@
 .timeline li.arrive:not(:last-child)::after {
   animation: draw-down 1s var(--glide) 0.12s backwards;
 }
-.campus.arrive img {
+.campus.arrive .photo-frame {
   animation: uncover 0.94s var(--glide) backwards;
 }
 @keyframes uncover {

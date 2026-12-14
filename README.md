@@ -6,7 +6,7 @@
 
 A React and Vite portfolio for my Android and web projects. Open a project to see the problem it solves, try a small interaction and follow the link to its source code.
 
-The six previews use sample data in React state. Closing a preview or pressing **Reset** discards changes. They run entirely in the browser, with no access to the apps’ databases. The contact link opens an email draft, and visitors can also copy the address.
+The six previews use sample data in React state. Closing a preview or pressing **Reset** discards changes. They run entirely in the browser, with no access to the apps’ databases. Both contact addresses open email drafts and have separate copy buttons.
 
 ## Run locally
 
@@ -42,4 +42,4 @@ Styles and keyframes live in `src/motion.css`. The helpers in `src/motion.js` ha
 
 ## Before publishing
 
-Check the navigation at phone and desktop widths. Switch themes and reload, then try the filters and each demo. Test keyboard navigation including Escape, verify the project links, download the résumé and check the email address.
+Check the navigation at phone and desktop widths. Switch themes and reload, then try the filters and each demo. Test keyboard navigation including Escape, verify the project links, download the résumé switch library photos and check both email addresses.

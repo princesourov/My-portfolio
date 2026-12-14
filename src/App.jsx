@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { useEntrances, useMotion } from "./motion";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -11,6 +11,12 @@ import Footer from "./components/Footer";
 export default function App() {
   const main = useRef(null);
   const motion = useMotion();
+  useLayoutEffect(() => {
+    // Direct links can arrive before React has rendered the sections.
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+  }, []);
+
   useEntrances(
     main,
     ".hero-inner, .stack-window, .work-header, .campus, .bio, .bio dl > div, .background > div, .timeline li, .contact .wrap",

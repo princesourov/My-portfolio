@@ -494,20 +494,75 @@ h1 > .last-name {
   width: 95%;
   justify-self: center;
 }
-.campus img {
-  width: 100%;
-  height: auto;
+.photo-frame {
+  position: relative;
+  overflow: hidden;
   aspect-ratio: 4/5;
+  border-radius: 28px;
+  background: var(--shade);
+  isolation: isolate;
+}
+.photo-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: 60% 66%;
-  border-radius: 28px;
-  filter: grayscale(100%) contrast(1.05);
-  transition: filter 0.4s;
 }
-.campus:hover img {
-  filter: grayscale(0%);
+.photo-frame .library-portrait {
+  max-width: none;
+  width: 140%;
+  left: -8%;
+  object-position: 50% 79%;
+  transition:
+    opacity 0.5s ease,
+    scale 0.65s var(--glide);
+}
+.library-portrait[aria-hidden="true"] {
+  opacity: 0;
+  scale: 1.055;
+}
+.photo-switch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  outline-offset: -5px;
+}
+.photo-switch > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  translate: -50% 0;
+  padding: 9px 15px;
+  background: #101112df;
+  border: 1px solid #ffffff38;
+  border-radius: 24px;
+  font-weight: 700;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: white;
+}
+.photo-switch span span {
+  color: #cbced0;
+}
+.photo-switch svg {
+  width: 17px;
+  height: 17px;
+  margin-left: 6px;
+  color: #bbfa59;
+  transition: translate 0.24s;
+}
+.photo-switch:hover svg {
+  translate: 3px;
 }
 .scribble {
+  pointer-events: none;
   position: absolute;
   color: #bbfa59;
   top: 8%;
@@ -619,11 +674,80 @@ h1 > .last-name {
   font-size: clamp(16px, 1.5vw, 20px);
 }
 .contact-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 696px;
   gap: 14px;
-  margin-top: 34px;
+  margin: 34px auto 0;
+}
+.email-pill {
+  display: flex;
+  align-items: center;
+  border-radius: 32px;
+  font-size: clamp(14px, 1.25vw, 16px);
+  letter-spacing: -0.015em;
+  font-weight: 650;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.email-pill a,
+.email-pill button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  border-radius: inherit;
+}
+.email-pill a {
+  flex: 1;
+  gap: 10px;
+  padding-left: 6px;
+}
+.email-pill svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+.email-pill a:hover svg {
+  transform: translate(2px, -2px);
+}
+.email-pill button {
+  position: relative;
+  width: 54px;
+  flex-shrink: 0;
+}
+.email-pill button::before {
+  content: "";
+  position: absolute;
+  height: 22px;
+  width: 1px;
+  background: currentColor;
+  opacity: 0.25;
+  left: 0;
+}
+.email-pill button:hover svg {
+  transform: scale(1.12);
+}
+.email-pill button:active svg {
+  transform: scale(0.9);
+}
+@media (max-width: 760px) {
+  .contact-actions {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 352px;
+  }
+  .email-pill {
+    font-size: clamp(13px, 3.9vw, 15px);
+  }
+  .email-pill a {
+    gap: 6px;
+  }
+  .email-pill button {
+    width: 48px;
+  }
 }
 .contact [role="status"] {
   position: absolute;
@@ -835,9 +959,20 @@ h1 > .last-name {
   .campus {
     width: 100%;
   }
-  .campus img {
-    aspect-ratio: 1.23;
+  .photo-frame {
+    aspect-ratio: 1.05;
+  }
+  .photo-frame img {
     object-position: 50% 55%;
+  }
+  .photo-frame .library-portrait {
+    width: 125%;
+    left: -2%;
+    object-position: 50% 64%;
+  }
+  .photo-switch > span {
+    bottom: 12px;
+    padding: 7px 12px;
   }
   .scribble {
     right: 6%;
