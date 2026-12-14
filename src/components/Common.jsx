@@ -1,68 +1,46 @@
-import { useRef } from "react";
-import { motion } from "framer-motion";
+import { FiGithub, FiInstagram, FiLinkedin, FiFacebook, FiDownload } from "react-icons/fi";
+import { socials } from "../data/data";
 
-/* Fade-up-on-scroll wrapper, staggers children via `delay` */
-export function Reveal({ children, delay = 0, y = 28, className = "", once = true }) {
+export function Brand() {
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once, amount: 0.2 }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
+    <a className="brand" href="#hero" aria-label="Sourov, back to top">
+      <svg viewBox="0 0 40 34" fill="currentColor" aria-hidden="true">
+        <path d="M14 1h26l-5.7 8.2H18l-2.4 3.5H36L22 33H0l5.7-8.2h12.2l2.5-3.6H0Z" />
+      </svg>
+      Sourov<span>.</span>
+    </a>
   );
 }
 
-/* Numbered / labeled section heading */
-export function SectionHeading({ eyebrow, title, align = "center" }) {
+const networks = {
+  GitHub: FiGithub,
+  LinkedIn: FiLinkedin,
+  Instagram: FiInstagram,
+  Facebook: FiFacebook,
+};
+export function Socials() {
   return (
-    <Reveal className={`mb-14 flex flex-col ${align === "center" ? "items-center text-center" : "items-start text-left"}`}>
-      <span className="mb-3 font-mono text-xs tracking-[0.3em] text-cyan">{eyebrow}</span>
-      <h2 className="font-display text-3xl font-semibold text-ink sm:text-4xl">{title}</h2>
-      <div className="mt-4 h-[3px] w-14 rounded-full bg-grad-primary" />
-    </Reveal>
+    <div className="socials">
+      {Object.entries(networks).map(([name, Icon]) => (
+        <a
+          key={name}
+          href={socials[name]}
+          aria-label={name}
+          title={name}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <Icon aria-hidden />
+        </a>
+      ))}
+    </div>
   );
 }
 
-/* Button with a subtle magnetic pull toward the cursor */
-export function MagneticButton({ as = "a", className = "", children, strength = 18, ...props }) {
-  const ref = useRef(null);
-  const Tag = motion[as] || motion.a;
-
-  const handleMove = (e) => {
-    const el = ref.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    el.style.transform = `translate(${(x / rect.width) * strength}px, ${(y / rect.height) * strength}px)`;
-  };
-  const handleLeave = () => {
-    const el = ref.current;
-    if (el) el.style.transform = "translate(0px,0px)";
-  };
-
+export function Resume() {
   return (
-    <Tag
-      ref={ref}
-      onMouseMove={handleMove}
-      onMouseLeave={handleLeave}
-      className={`transition-transform duration-200 ease-out will-change-transform ${className}`}
-      {...props}
-    >
-      {children}
-    </Tag>
-  );
-}
-
-/* Small tech-stack badge, monospace to read as "code" */
-export function Badge({ children }) {
-  return (
-    <span className="rounded-full border border-line bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-muted">
-      {children}
-    </span>
+    <a className="button secondary" href="/resume.pdf" download="Iqbal-Hossain-Sourov-Resume.pdf">
+      Résumé <FiDownload aria-hidden />
+    </a>
   );
 }

@@ -1,64 +1,60 @@
-import { motion } from "framer-motion";
-import { about, profile } from "../data/data.js";
-import { Reveal, SectionHeading } from "./Common.jsx";
+import { FiLayers, FiDatabase, FiCode } from "react-icons/fi";
+import { Resume } from "./Common";
+
+const stack = [
+  [FiCode, "Languages", "Kotlin, Java, JavaScript, C"],
+  [FiLayers, "Android", "XML, MVVM, Hilt, ViewModel, Material Design"],
+  [FiDatabase, "Data & APIs", "Room, Firestore, Realtime Database, Retrofit"],
+];
 
 export default function About() {
   return (
-    <section id="about" className="relative py-28">
-      <div className="mx-auto max-w-6xl px-6">
-        <SectionHeading eyebrow="01 — About" title="Get to know me" />
-
-        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[0.85fr,1.15fr]">
-          
-          {/* Profile Image */}
-          <Reveal delay={0.05}>
-            <div className="relative mx-auto w-full max-w-sm">
-              
-              {/* Glow */}
-              <div className="absolute -inset-4 rounded-[2rem] bg-grad-primary opacity-20 blur-2xl" />
-
-              {/* Image Card */}
-              <div className="glass relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] shadow-card">
-                <img
-                  src="/profile.jpg"
-                  alt={profile.name}
-                  className="h-full w-full object-cover"
-                />
+    <section className="section about" id="about">
+      <div className="wrap about-inner">
+        <div className="campus">
+          <img
+            src="/profile.jpg"
+            loading="lazy"
+            width="1123"
+            height="1600"
+            alt="Sourov reading in the library"
+          />
+          <svg className="scribble" viewBox="0 0 95 62" fill="none" aria-hidden>
+            <path
+              d="m29 11-23 23 23 17M64 9l24 18-20 23M55 3 39 58"
+              stroke="currentColor"
+              strokeWidth="6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
+        <div className="bio">
+          <div className="eyebrow">About me</div>
+          <h2>
+            Hi, I’m Sourov<span>.</span>
+          </h2>
+          <p>
+            I’m an Android developer and CSE student at BUBT in Dhaka. My path into software started at
+            Kurigram Polytechnic Institute, where I built an app to help people on campus find blood
+            donors.
+          </p>
+          <p>
+            These days I’m working on the little details that make an app useful every day, like keeping
+            a ledger accurate offline or making a shop’s next delivery easier to track.
+          </p>
+          <dl id="skills">
+            {stack.map(([Icon, label, items]) => (
+              <div key={label}>
+                <dt>
+                  <Icon aria-hidden />
+                  {label}
+                </dt>
+                <dd>{items}</dd>
               </div>
-
-            </div>
-          </Reveal>
-
-          {/* About Content */}
-          <div>
-            <Reveal delay={0.1}>
-              <p className="text-base leading-relaxed text-muted sm:text-lg">
-                {about.paragraph}
-              </p>
-            </Reveal>
-
-            {/* Details */}
-            <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-2">
-              {about.details.map((d, i) => (
-                <Reveal key={d.label} delay={0.15 + i * 0.05}>
-                  <motion.div
-                    whileHover={{ y: -4 }}
-                    transition={{ duration: 0.2 }}
-                    className="glass rounded-xl px-4 py-3 shadow-card"
-                  >
-                    <p className="font-mono text-[10px] uppercase tracking-widest text-faint">
-                      {d.label}
-                    </p>
-
-                    <p className="mt-1 text-sm font-medium text-ink">
-                      {d.value}
-                    </p>
-                  </motion.div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-
+            ))}
+          </dl>
+          <Resume />
         </div>
       </div>
     </section>

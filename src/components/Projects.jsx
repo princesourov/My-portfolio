@@ -1,79 +1,169 @@
-import { motion } from "framer-motion";
-import { FiGithub, FiExternalLink } from "react-icons/fi";
-import { projects } from "../data/data.js";
-import { Reveal, SectionHeading, Badge } from "./Common.jsx";
+import { useLayoutEffect, useRef, useState } from "react";
+import { FiArrowUpRight, FiGithub, FiPlus, FiArrowDown, FiX, FiRotateCcw } from "react-icons/fi";
+import { projects, moreWork, github } from "../data/data";
+import Device from "./Device";
+import "./projects.css";
+
+function palette(project) {
+  return { "--paper": project.accent, "--ink": project.ink };
+}
+
+function ProjectDialog({ project, onClose }) {
+  const dialog = useRef(null);
+  const preview = useRef(null);
+  function showPreview() {
+    preview.current.focus({ preventScroll: true });
+    preview.current.scrollIntoView({ block: "start" });
+  }
+  const [revision, setRevision] = useState(0);
+  useLayoutEffect(() => {
+    const node = dialog.current;
+    node.showModal();
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+      node.close();
+    };
+  }, []);
+
+  return (
+    <dialog
+      ref={dialog}
+      aria-labelledby="case-title"
+      className="case"
+      style={palette(project)}
+      onCancel={onClose}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="case-scroll">
+        <button aria-label="Close project" className="icon-button dismiss" onClick={onClose}>
+          <FiX />
+        </button>
+        <div className="case-copy">
+          <small>
+            {project.platform} / {project.category}
+          </small>
+          <h2 id="case-title">
+            {project.title}
+            <span>.</span>
+          </h2>
+          <p>{project.description}</p>
+          <ul>
+            {project.features.map((feature) => (
+              <li key={feature}>{feature}</li>
+            ))}
+          </ul>
+          <p className="tech">{project.tech.join("  ·  ")}</p>
+          <div className="case-actions">
+            <button className="button secondary try-demo" onClick={showPreview}>
+              Try demo <FiArrowDown aria-hidden />
+            </button>
+            <a
+              className="button primary"
+              href={github + "/" + project.repo}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <FiGithub aria-hidden /> View source <FiArrowUpRight aria-hidden />
+            </a>
+          </div>
+        </div>
+        <div
+          className="playground"
+          ref={preview}
+          tabIndex={-1}
+          role="group"
+          aria-label="Interactive preview"
+        >
+          <div className="preview-head">
+            <b>Interactive preview</b>
+            <button onClick={() => setRevision(revision + 1)}>
+              <FiRotateCcw aria-hidden />
+              Reset
+            </button>
+          </div>
+          <p>{project.tryIt}</p>
+          <Device key={revision} id={project.id} interactive />
+          <small>Interface concept · Sample data only</small>
+        </div>
+      </div>
+    </dialog>
+  );
+}
 
 export default function Projects() {
+  const [filter, setFilter] = useState("All");
+  const [current, setCurrent] = useState(null);
+  const filtered = projects.filter((p) => filter === "All" || p.platform === filter);
   return (
-    <section id="projects" className="relative py-28">
-      <div className="mx-auto max-w-6xl px-6">
-        <SectionHeading eyebrow="03 — Projects" title="Things I've built" />
-
-        <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((p, i) => (
-            <Reveal key={p.title} delay={(i % 3) * 0.08}>
-              <motion.div
-                whileHover={{ y: -8 }}
-                transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                className="glass group flex h-full flex-col overflow-hidden rounded-2xl shadow-card"
-              >
-                {/* image placeholder */}
-                <div className="relative flex h-40 items-center justify-center overflow-hidden bg-gradient-to-br from-surface-2 to-surface">
-                  <div className="absolute inset-0 bg-grad-primary opacity-0 transition-opacity duration-500 group-hover:opacity-15" />
-                  <span className="font-display text-3xl font-semibold text-faint transition-colors duration-500 group-hover:text-ink">
-                    {p.title
-                      .split(" ")
-                      .map((w) => w[0])
-                      .slice(0, 2)
-                      .join("")}
-                  </span>
-                </div>
-
-                <div className="flex flex-1 flex-col p-6">
-                  <h3 className="font-display text-lg font-semibold text-ink">{p.title}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{p.description}</p>
-
-                  {p.features && (
-                    <ul className="mt-3 space-y-1">
-                      {p.features.map((f) => (
-                        <li key={f} className="flex items-start gap-2 text-xs text-faint">
-                          <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-cyan" />
-                          {f}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {p.tech.map((t) => (
-                      <Badge key={t}>{t}</Badge>
-                    ))}
-                  </div>
-
-                  <div className="mt-6 flex items-center gap-3">
-                    <a
-                      href={p.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 text-xs font-medium text-ink transition-colors hover:border-cyan/50 hover:text-cyan"
-                    >
-                      <FiGithub size={14} /> GitHub
-                    </a>
-                    <a
-                      href={p.demo}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.04] px-4 py-2 text-xs font-medium text-ink transition-colors hover:bg-grad-primary hover:text-base"
-                    >
-                      <FiExternalLink size={14} /> Live Demo
-                    </a>
-                  </div>
-                </div>
-              </motion.div>
-            </Reveal>
+    <section id="projects" className="section wrap work">
+      <div className="work-header">
+        <div>
+          <div className="eyebrow">Portfolio</div>
+          <h2>
+            Selected work<span>.</span>
+          </h2>
+          <p>Open a project to try a demo or explore the code.</p>
+        </div>
+        <div className="filters" role="group" aria-label="Filter projects">
+          {["All", "Android", "Web"].map((label) => (
+            <button key={label} aria-pressed={filter === label} onClick={() => setFilter(label)}>
+              {label}
+            </button>
           ))}
         </div>
       </div>
+      <div className="projects">
+        {filtered.map((project) => (
+          <article key={project.id} style={palette(project)} className={"project project-" + project.id}>
+            <div className="studio" aria-hidden="true">
+              <div className="print" />
+              <span className="studio-name">{project.title}</span>
+              <Device id={project.id} />
+            </div>
+            <div className="title-row">
+              <h3>
+                <button
+                  aria-label={"Explore " + project.title}
+                  aria-haspopup="dialog"
+                  onClick={() => setCurrent(project)}
+                >
+                  {project.title}
+                  <span>
+                    <FiArrowUpRight aria-hidden />
+                  </span>
+                </button>
+              </h3>
+            </div>
+            <p>{project.summary}</p>
+            <div className="project-tech">
+              {project.tech.slice(0, 3).map((t) => (
+                <span key={t}>{t}</span>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+      {filter !== "Web" && (
+        <details className="archive">
+          <summary>
+            More Android projects <FiPlus aria-hidden />
+          </summary>
+          <div>
+            {moreWork.map(([title, text, tools]) => (
+              <article key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+                <span>{tools}</span>
+              </article>
+            ))}
+          </div>
+        </details>
+      )}
+      {current && <ProjectDialog project={current} onClose={() => setCurrent(null)} />}
     </section>
   );
 }
