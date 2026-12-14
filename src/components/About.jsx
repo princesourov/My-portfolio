@@ -1,12 +1,6 @@
 import { useState } from "react";
-import { FiLayers, FiDatabase, FiCode, FiArrowRight } from "react-icons/fi";
+import { FiArrowDown, FiArrowRight } from "react-icons/fi";
 import { Resume } from "./Common";
-
-const stack = [
-  [FiCode, "Languages", "Kotlin, Java, JavaScript, C, C++, Python"],
-  [FiLayers, "Android", "XML, MVVM, Hilt, BaseFragment, Lottie, KMP, UI/UX, ViewModel, Material Design"],
-  [FiDatabase, "Data & APIs", "Room, Firestore, Realtime Database, Retrofit"],
-];
 
 function LibraryPhotos() {
   const [reading, setReading] = useState(false);
@@ -73,18 +67,12 @@ export default function About() {
             These days I’m working on the little details that make an app useful every day, like keeping
             a ledger accurate offline or making a shop’s next delivery easier to track.
           </p>
-          <dl id="skills">
-            {stack.map(([Icon, label, items]) => (
-              <div key={label}>
-                <dt>
-                  <Icon aria-hidden />
-                  {label}
-                </dt>
-                <dd>{items}</dd>
-              </div>
-            ))}
-          </dl>
-          <Resume />
+          <div className="actions">
+            <a className="button primary" href="#skills">
+              Explore skills <FiArrowDown aria-hidden />
+            </a>
+            <Resume />
+          </div>
         </div>
       </div>
     </section>

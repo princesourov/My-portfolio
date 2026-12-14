@@ -580,27 +580,8 @@ h1 > .last-name {
   font-size: 17px;
   line-height: 1.7;
 }
-.bio dl {
-  margin: 26px 0 32px;
-}
-.bio dl > div {
-  display: grid;
-  grid-template-columns: 145px 1fr;
-  gap: 10px;
-  padding-block: 13px;
-  border-bottom: 1px solid var(--rule);
-  font-size: 15px;
-}
-.bio dt {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 650;
-}
-.bio dt svg {
-  color: var(--lime);
-  width: 18px;
-  height: 18px;
+.bio .actions {
+  margin-top: 28px;
 }
 .background {
   display: grid;
@@ -834,9 +815,6 @@ h1 > .last-name {
   .stack span {
     font-size: 16px;
     gap: 8px;
-  }
-  .bio dl > div {
-    grid-template-columns: auto;
   }
   .background {
     grid-template-columns: 0.78fr 1fr;

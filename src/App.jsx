@@ -4,6 +4,7 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Projects from "./components/Projects";
 import About from "./components/About";
+import Skills from "./components/Skills";
 import Experience from "./components/Experience";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
@@ -19,7 +20,7 @@ export default function App() {
 
   useEntrances(
     main,
-    ".hero-inner, .stack-window, .work-header, .campus, .bio, .bio dl > div, .background > div, .timeline li, .contact .wrap",
+    ".hero-inner, .stack-window, .work-header, .campus, .bio, .skills, .skill-group, .skill-group li, .background > div, .timeline li, .contact .wrap",
   );
 
   return (
@@ -32,6 +33,7 @@ export default function App() {
         <Hero motion={motion} />
         <Projects />
         <About />
+        <Skills />
         <Experience />
         <Contact />
       </main>

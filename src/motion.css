@@ -483,8 +483,7 @@
 /* Section entrances and scroll-driven movement */
 .work-header.arrive > div:first-child,
 .background > div.arrive > *,
-.bio.arrive > :is(.eyebrow, h2, p, .button),
-.bio dl > div.arrive > *,
+.bio.arrive > :is(.eyebrow, h2, p, .actions),
 .contact .arrive > :is(.eyebrow, h2, p, .contact-actions) {
   animation: rise 0.72s var(--glide) backwards;
 }

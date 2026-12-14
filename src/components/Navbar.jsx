@@ -3,7 +3,13 @@ import { useState, useRef, useEffect, useLayoutEffect } from "react";
 import { FiArrowUpRight, FiMenu, FiX, FiSun, FiMoon } from "react-icons/fi";
 import { Brand } from "./Common";
 
-const links = { hero: "Home", projects: "Projects", about: "About", experience: "Experience" };
+const links = {
+  hero: "Home",
+  projects: "Projects",
+  about: "About",
+  skills: "Skills",
+  experience: "Experience",
+};
 
 export default function Navbar() {
   const [theme, setTheme] = useState(document.documentElement.dataset.theme);
