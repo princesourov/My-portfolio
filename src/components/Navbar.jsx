@@ -1,4 +1,5 @@
-import { useState, useRef, useEffect } from "react";
+import { flushSync } from "react-dom";
+import { useState, useRef, useEffect, useLayoutEffect } from "react";
 import { FiArrowUpRight, FiMenu, FiX, FiSun, FiMoon } from "react-icons/fi";
 import { Brand } from "./Common";
 
@@ -10,7 +11,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.querySelector('meta[name="theme-color"]').content =
       theme === "dark" ? "#101112" : "#fafbf6";
@@ -61,6 +62,19 @@ export default function Navbar() {
   }, [open]);
 
   const dark = theme === "dark";
+  function swapTheme(event) {
+    const root = document.documentElement;
+    const change = () => setTheme(dark ? "light" : "dark");
+    if (!document.startViewTransition || root.dataset.motion !== "on") {
+      change();
+      return;
+    }
+    const icon = event.currentTarget.getBoundingClientRect();
+    root.style.setProperty("--switch-x", icon.left + icon.width / 2 + "px");
+    root.style.setProperty("--switch-y", icon.top + icon.height / 2 + "px");
+    const transition = document.startViewTransition(() => flushSync(change));
+    transition.ready.catch(() => {}); // An interrupted wipe still applies the chosen theme.
+  }
   return (
     <header
       onClick={(event) => {
@@ -90,7 +104,7 @@ export default function Navbar() {
           <button
             className="icon-button"
             aria-label={dark ? "Use light theme" : "Use dark theme"}
-            onClick={() => setTheme(dark ? "light" : "dark")}
+            onClick={swapTheme}
           >
             {dark ? <FiSun /> : <FiMoon />}
           </button>

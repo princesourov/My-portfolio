@@ -34,6 +34,12 @@ Deploy the contents of `dist/` at the site root. Fonts, portraits, the social pr
 - Edit the shared theme and responsive layout in `src/index.css`. Project artwork and preview styles live in `src/components/projects.css`.
 - Keep `public/resume.pdf`, `public/social.jpg` (1200 × 630), the metadata in `index.html` and the sitemap in sync with the published site.
 
+## Motion
+
+The **Motion** switch near the social links controls the page animations. By default it follows the device’s reduced motion preference. Tap the portrait to spin the Android and Kotlin icons or scroll down to see the project previews enter. The theme switch uses a circular reveal in browsers with View Transitions support.
+
+Styles and keyframes live in `src/motion.css`. The helpers in `src/motion.js` handle the motion setting, pointer coordinates and section visibility. The duplicate row of tools is decorative and hidden from screen readers.
+
 ## Before publishing
 
 Check the navigation at phone and desktop widths. Switch themes and reload, then try the filters and each demo. Test keyboard navigation including Escape, verify the project links, download the résumé and check the email address.

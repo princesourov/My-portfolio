@@ -1,7 +1,9 @@
+import { useState } from "react";
+
 // The original portrait stays intact. The outline is in hero.jpg's 1200 × 1600 coordinates.
 function PortraitPhoto() {
   return (
-    <svg className="portrait-photo" viewBox="0 0 560 544" aria-hidden="true">
+    <svg className="portrait-photo" viewBox="0 0 560 544" role="img" aria-label="Iqbal Hossain Sourov">
       <defs>
         <clipPath id="silhouette">
           <path d="M275 1580L312 1431L325 1390L305 1390Q301 1350 331 1284Q337 1261 322 1240Q285 1200 326 1121L287 1008Q260 979 254 938Q246 887 272 801Q278 747 319 712L443 626L463 563Q450 544 441 503Q420 504 409 468Q389 402 409 405L426 411L411 395L406 310Q411 286 432 260Q439 234 453 231Q478 201 510 206Q528 192 541 201Q562 181 586 193L620 216Q650 226 651 258Q680 261 685 338L695 380Q719 370 707 438Q708 486 686 484Q684 517 664 545L663 596L699 645L728 664Q758 667 785 685L841 704Q866 710 886 743L930 793L928 811L948 861L954 865L965 909L986 961Q1010 978 1006 1014L1019 1103Q1024 1177 996 1191L939 1213L855 1282Q866 1316 838 1406L838 1455L856 1496L842 1590Z" />
@@ -22,13 +24,15 @@ function PortraitPhoto() {
       <circle cx="280" cy="287" r="222" fill="url(#disk)" />
       <circle cx="280" cy="287" r="222" fill="url(#print-dots)" />
       <g clipPath="url(#frame)">
-        <g transform="translate(-6 -78) scale(.472)" clipPath="url(#silhouette)">
-          <image
-            href="/hero.jpg"
-            width="1200"
-            height="1600"
-            style={{ filter: "grayscale(1) contrast(1.10) brightness(.92)" }}
-          />
+        <g className="photo-lift">
+          <g transform="translate(-6 -78) scale(.472)" clipPath="url(#silhouette)">
+            <image
+              href="/hero.jpg"
+              width="1200"
+              height="1600"
+              style={{ filter: "grayscale(1) contrast(1.10) brightness(.92)" }}
+            />
+          </g>
         </g>
       </g>
     </svg>
@@ -59,8 +63,8 @@ function Droid() {
       <path stroke="url(#antenna)" strokeWidth="7" strokeLinecap="round" d="M24 9l17 27M117 9l-13 26" />
       <path fill="url(#body)" d="M6 86C7 51 36 22 72 22s65 28 66 64q0 11-66 11T6 86" />
       <ellipse cx="72" cy="87" rx="66" ry="10" fill="#117a35" />
-      <ellipse cx="48" cy="59" rx="6.5" ry="9.2" fill="url(#eye)" />
-      <ellipse cx="103" cy="59" rx="6.3" ry="9" fill="url(#eye)" />
+      <ellipse className="blink" cx="48" cy="59" rx="6.5" ry="9.2" fill="url(#eye)" />
+      <ellipse className="blink" cx="103" cy="59" rx="6.3" ry="9" fill="url(#eye)" />
     </svg>
   );
 }
@@ -88,28 +92,81 @@ function Kotlin() {
   );
 }
 
-export default function Portrait() {
+export default function Portrait({ enabled }) {
+  const [spinning, setSpinning] = useState(false);
   return (
-    <div className="art" role="img" aria-label="Iqbal Hossain Sourov with Android and Kotlin symbols">
+    <div className="art">
       <div className="dots" />
       <svg className="orbits" viewBox="0 0 560 544" fill="none" aria-hidden="true">
-        <g stroke="currentColor">
-          <circle cx="280" cy="287" r="245" strokeDasharray="3 6" opacity=".4" />
-          <ellipse cx="280" cy="287" rx="314" ry="129" transform="rotate(-33 280 287)" opacity=".62" />
+        <circle
+          className="dashed-ring"
+          stroke="currentColor"
+          cx="280"
+          cy="287"
+          r="245"
+          strokeDasharray="3 6"
+          opacity=".45"
+        />
+        <g className="orbiter" fill="var(--lime)">
+          <path
+            d="M280 42a245 245 0 0 1 82 14"
+            fill="none"
+            stroke="var(--lime)"
+            strokeWidth="2"
+            opacity=".6"
+          />
+          <circle cx="362" cy="56" r="12" opacity=".22" />
+          <circle cx="362" cy="56" r="6" />
+        </g>
+        <g transform="rotate(-33 280 287)">
+          <ellipse stroke="currentColor" cx="280" cy="287" rx="314" ry="129" opacity=".68" />
+          <g className="comet" stroke="var(--lime)" strokeLinecap="round">
+            <ellipse
+              cx="280"
+              cy="287"
+              rx="314"
+              ry="129"
+              pathLength="100"
+              strokeDasharray="9 41"
+              strokeWidth="2"
+              opacity=".6"
+            />
+            <ellipse
+              cx="280"
+              cy="287"
+              rx="314"
+              ry="129"
+              pathLength="100"
+              strokeDasharray=".05 49.95"
+              strokeWidth="10"
+            />
+          </g>
         </g>
         <g fill="var(--lime)">
-          <path d="M93 63q2 24 24 26-22 2-24 26-2-24-24-26 22-2 24-26M484 427q1 15 16 16-15 1-16 16-1-15-16-16 15-1 16-16" />
+          <path className="twinkle" d="M93 63q2 24 24 26-22 2-24 26-2-24-24-26 22-2 24-26" />
+          <path className="twinkle" d="M484 427q1 15 16 16-15 1-16 16-1-15-16-16 15-1 16-16" />
           <circle cx="519" cy="343" r="4" />
           <circle cx="52" cy="200" r="3" />
         </g>
       </svg>
       <PortraitPhoto />
-      <div className="float droid-wrap">
-        <Droid />
-      </div>
-      <div className="float kotlin-wrap">
-        <Kotlin />
-      </div>
+      <button
+        className={spinning ? "satellites spinning" : "satellites"}
+        disabled={!enabled}
+        aria-label="Spin the Android and Kotlin icons"
+        title={enabled ? "Spin the icons" : undefined}
+        onClick={() => setSpinning(true)}
+        onAnimationEnd={(event) => {
+          if (event.target === event.currentTarget) setSpinning(false);
+        }}
+      >
+        <span className="float droid-wrap">
+          <Droid />
+        </span>
+        <span className="float kotlin-wrap">
+          <Kotlin />
+        </span>
+      </button>
     </div>
   );
 }

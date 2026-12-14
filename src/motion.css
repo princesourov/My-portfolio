@@ -1,0 +1,794 @@
+/* Motion is opt-in when the device requests less movement. */
+:root {
+  --glide: cubic-bezier(0.18, 0.8, 0.24, 1);
+  --spring: cubic-bezier(0.19, 1.36, 0.4, 1);
+}
+:root[data-motion="off"] {
+  scroll-behavior: auto;
+}
+:root[data-motion="off"] *,
+:root[data-motion="off"] *::before,
+:root[data-motion="off"] *::after,
+:root[data-motion="off"] *::backdrop {
+  animation: none !important;
+  transition: none !important;
+}
+.hero-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.motion-switch {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 13px;
+}
+.motion-switch::before {
+  content: "";
+  height: 18px;
+  width: 1px;
+  background: var(--outline);
+  margin-right: 10px;
+}
+.motion-switch:hover {
+  color: var(--text);
+}
+.motion-switch span {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 18px;
+}
+.motion-switch i {
+  width: 2px;
+  height: 15px;
+  border-radius: 4px;
+  background: var(--lime);
+  animation: level 0.8s ease-in-out infinite alternate;
+}
+.motion-switch i:nth-child(2) {
+  animation-delay: -0.62s;
+}
+.motion-switch i:nth-child(3) {
+  animation-delay: -0.2s;
+}
+.motion-switch i:nth-child(4) {
+  animation-delay: -0.45s;
+}
+.motion-switch[aria-checked="false"] i {
+  height: 4px;
+  background: currentColor;
+}
+@keyframes level {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@media (max-width: 760px) {
+  .hero-links {
+    justify-content: center;
+    gap: 21px;
+  }
+  .motion-switch::before {
+    margin-right: 5px;
+  }
+}
+
+/* Main title and actions */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes reveal-word {
+  from {
+    clip-path: inset(0 -10% 100% -10%);
+    translate: 0 0.65em;
+    rotate: 4deg;
+  }
+  to {
+    clip-path: inset(-30% -10% -30% -10%);
+    translate: 0;
+    rotate: 0deg;
+  }
+}
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.55) rotate(-15deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pulse {
+  0% {
+    scale: 0.9;
+    opacity: 0.7;
+  }
+  78%,
+  100% {
+    scale: 3.2;
+    opacity: 0;
+  }
+}
+@keyframes polish {
+  0%,
+  8% {
+    background-position: 100% 0;
+  }
+  43%,
+  100% {
+    background-position: 0% 0;
+  }
+}
+.nav-wrap .brand svg {
+  animation: land 0.65s var(--spring) backwards;
+}
+.hero-inner.arrive .meta {
+  animation: rise 0.56s var(--glide) backwards;
+}
+.availability i {
+  position: relative;
+}
+.availability i::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid var(--lime);
+  animation: pulse 2.1s ease-out infinite;
+}
+.first-name span,
+.last-name {
+  display: inline-block;
+}
+.arrive .first-name span,
+.arrive .last-name {
+  animation: reveal-word 0.76s var(--glide) 0.07s backwards;
+}
+.arrive .first-name span:last-child {
+  animation-delay: 0.17s;
+}
+.arrive .last-name {
+  animation-delay: 0.28s;
+}
+:root[data-motion="on"] .arrive .last-name {
+  background: linear-gradient(108deg, var(--lime) 39%, var(--text) 50%, var(--lime) 61%) 100% 0 / 290%
+    100%;
+  background-clip: text;
+  color: transparent;
+  animation:
+    reveal-word 0.8s var(--glide) 0.28s backwards,
+    polish 5.8s ease-in-out 0.76s infinite;
+}
+.hero-inner.arrive .hero-detail p {
+  animation: rise 0.65s var(--glide) 0.36s backwards;
+}
+.arrive .actions .button {
+  animation: rise 0.62s var(--glide) 0.46s backwards;
+}
+.arrive .actions .button + .button {
+  animation-delay: 0.55s;
+}
+.arrive .hero-links {
+  animation: show-links 0.78s var(--glide) 0.48s backwards;
+}
+@keyframes show-links {
+  from {
+    clip-path: inset(-12px 100% -12px -12px);
+    translate: 0 12px;
+  }
+  to {
+    clip-path: inset(-12px);
+    translate: 0;
+  }
+}
+.actions .primary {
+  position: relative;
+  overflow: hidden;
+}
+.actions .primary::after,
+.studio::after {
+  content: "";
+  position: absolute;
+  inset: -10% -60%;
+  pointer-events: none;
+  background: linear-gradient(108deg, transparent 42%, #fff7 50%, transparent 58%);
+  transform: translateX(-55%);
+}
+.actions .primary::after {
+  animation: sweep 5.8s ease-in-out 1.55s infinite;
+}
+@keyframes sweep {
+  0%,
+  8% {
+    transform: translateX(-55%);
+  }
+  30%,
+  100% {
+    transform: translateX(55%);
+  }
+}
+
+/* Portrait, orbit trails and floating Android and Kotlin badges */
+.art::before {
+  position: absolute;
+  content: "";
+  inset: -15%;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--lime) 16%, transparent),
+    transparent
+  );
+  animation: breathe 5.5s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  from {
+    scale: 0.92;
+    opacity: 0.35;
+  }
+  to {
+    scale: 1.2;
+    opacity: 1;
+  }
+}
+.arrive .portrait-photo {
+  animation: iris 0.96s var(--glide) 0.1s backwards;
+}
+.arrive .photo-lift {
+  animation: portrait-rise 1s var(--glide) 0.2s backwards;
+}
+@keyframes iris {
+  from {
+    clip-path: circle(0 at 50% 53%);
+  }
+  to {
+    clip-path: circle(55% at 50% 53%);
+  }
+}
+@keyframes portrait-rise {
+  from {
+    transform: translateY(185px);
+  }
+  to {
+    transform: none;
+  }
+}
+.arrive .orbits {
+  animation: unfold 1.3s var(--glide) 0.12s backwards;
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: rotate(-35deg) scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.orbiter {
+  transform-origin: 280px 287px;
+  animation: turn 10s linear -2s infinite;
+}
+.dashed-ring {
+  transform-origin: 280px 287px;
+  animation: turn 60s linear infinite;
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.comet ellipse {
+  animation: orbit-flight 6.6s linear infinite;
+}
+@keyframes orbit-flight {
+  to {
+    stroke-dashoffset: 100;
+  }
+}
+.twinkle,
+.blink {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.twinkle {
+  animation: star-turn 4.4s ease-in-out infinite;
+}
+.twinkle + .twinkle {
+  animation-delay: -2.2s;
+}
+@keyframes star-turn {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  37% {
+    transform: scale(0.58) rotate(45deg);
+  }
+  65% {
+    transform: scale(1.15) rotate(95deg);
+  }
+}
+.blink {
+  animation: blink 4.3s ease-in-out 1.5s infinite;
+}
+@keyframes blink {
+  0%,
+  44%,
+  49%,
+  100% {
+    scale: 1 1;
+  }
+  46% {
+    scale: 1 0.06;
+  }
+}
+.satellites {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  transform-origin: 50% 53%;
+}
+.satellites:disabled {
+  cursor: default;
+}
+.satellites.spinning {
+  animation: turn 1.15s cubic-bezier(0.55, 0, 0.18, 1);
+}
+.spinning::after {
+  position: absolute;
+  content: "";
+  inset: 11% 10% 7%;
+  border-radius: 50%;
+  border: 2px solid var(--lime);
+  animation: ripple 0.84s ease-out both;
+}
+@keyframes ripple {
+  from {
+    opacity: 0.9;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 1.36;
+  }
+}
+.float {
+  position: absolute;
+  display: block;
+  animation: drift 4.8s ease-in-out infinite;
+}
+.kotlin-wrap {
+  animation-delay: -2.45s;
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 3%) rotate(-4deg);
+  }
+  50% {
+    transform: translate(6%, -15%) rotate(6deg);
+  }
+}
+.arrive .float svg {
+  animation: pop-badge 0.79s var(--spring) 0.61s backwards;
+}
+.arrive .kotlin-wrap svg {
+  animation-delay: 0.77s;
+}
+@keyframes pop-badge {
+  from {
+    opacity: 0;
+    scale: 0.15;
+    rotate: -45deg;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .float,
+  .dots,
+  .orbits {
+    transition: translate 0.35s ease-out;
+  }
+  .dots {
+    translate: calc(var(--px, 0) * -20px) calc(var(--py, 0) * -18px);
+  }
+  .orbits {
+    translate: calc(var(--px, 0) * 15px) calc(var(--py, 0) * 16px);
+  }
+  .droid-wrap {
+    translate: calc(var(--px, 0) * 42px) calc(var(--py, 0) * 32px);
+  }
+  .kotlin-wrap {
+    translate: calc(var(--px, 0) * -36px) calc(var(--py, 0) * -32px);
+  }
+}
+
+/* The duplicate row is decorative. Keep one static grid when motion is off. */
+.stack[aria-hidden="true"] {
+  display: none;
+}
+[data-motion="on"] .stack-window {
+  display: flex;
+  overflow: hidden;
+  width: min(100%, 1460px);
+  margin: auto;
+  mask-image: linear-gradient(90deg, transparent, black 7% 93%, transparent);
+}
+[data-motion="on"] .stack-window .stack {
+  display: flex;
+  flex: none;
+  flex-wrap: nowrap;
+  min-width: 100%;
+  width: max-content;
+  padding-inline: clamp(20px, 3vw, 44px);
+  gap: clamp(40px, 6vw, 88px);
+  animation: marquee 29s linear infinite;
+}
+[data-motion="on"] .stack-window span {
+  white-space: nowrap;
+  font-size: clamp(17px, 1.55vw, 23px);
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@media (max-width: 760px) {
+  [data-motion="on"] .stack-window .stack {
+    padding-block: 23px;
+    animation-duration: 21s;
+  }
+}
+@media (hover: hover) {
+  [data-motion="on"] .stack-window:hover .stack {
+    animation-play-state: paused;
+  }
+  .stack span:hover {
+    color: var(--lime);
+  }
+}
+
+/* Suspend looping work once it has scrolled out of view. */
+.hero-inner:not(.arrive)
+  :is(.dashed-ring, .orbiter, .twinkle, .comet ellipse, .blink, .float, .motion-switch i),
+.hero-inner:not(.arrive) :is(.art, .availability i)::before,
+.hero-inner:not(.arrive) .primary::after,
+[data-motion="on"] .stack-window:not(.arrive) .stack {
+  animation-play-state: paused;
+}
+
+/* Section entrances and scroll-driven movement */
+.work-header.arrive > div:first-child,
+.background > div.arrive > *,
+.bio.arrive > :is(.eyebrow, h2, p, .button),
+.bio dl > div.arrive > *,
+.contact .arrive > :is(.eyebrow, h2, p, .contact-actions) {
+  animation: rise 0.72s var(--glide) backwards;
+}
+.bio.arrive h2,
+.contact .arrive h2 {
+  animation-delay: 0.07s;
+}
+.bio.arrive p,
+.contact .arrive p {
+  animation-delay: 0.14s;
+}
+.bio.arrive p + p,
+.contact .arrive .contact-actions {
+  animation-delay: 0.22s;
+}
+.arrive > .eyebrow::before,
+.arrive > div > .eyebrow::before {
+  animation: draw-line 0.85s var(--glide) 0.2s backwards;
+  transform-origin: left;
+}
+@keyframes draw-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes draw-down {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes enter-side {
+  from {
+    opacity: 0;
+    translate: -22px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0;
+  }
+}
+.timeline li.arrive > * {
+  animation: enter-side 0.64s var(--glide) 0.09s backwards;
+}
+.timeline li.arrive::before {
+  animation: land 0.6s var(--spring) backwards;
+  z-index: 1;
+}
+.timeline li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: -1px;
+  width: 1px;
+  height: 100%;
+  background: var(--lime);
+  opacity: 0.64;
+  transform-origin: top;
+  pointer-events: none;
+}
+.timeline li.arrive:not(:last-child)::after {
+  animation: draw-down 1s var(--glide) 0.12s backwards;
+}
+.campus.arrive img {
+  animation: uncover 0.94s var(--glide) backwards;
+}
+@keyframes uncover {
+  from {
+    clip-path: inset(0 100% 0 0 round 28px);
+    scale: 0.93;
+    rotate: -3deg;
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 28px);
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+.campus.arrive .scribble path {
+  animation: sketch 0.95s ease-in-out 0.38s backwards;
+}
+@keyframes sketch {
+  from {
+    stroke-dasharray: 72;
+    stroke-dashoffset: 72;
+  }
+  to {
+    stroke-dasharray: 72;
+    stroke-dashoffset: 0;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  [data-motion="on"] header::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: var(--lime);
+    transform-origin: left;
+    animation: draw-line linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@supports (animation-timeline: view()) {
+  .studio-name {
+    animation: pan-title linear both;
+    animation-timeline: view(block);
+  }
+  .studio .print {
+    animation: expand-print linear both;
+    animation-timeline: view(block);
+  }
+}
+@keyframes pan-title {
+  from {
+    translate: -13% 0;
+  }
+  to {
+    translate: 13% 0;
+  }
+}
+@keyframes expand-print {
+  from {
+    scale: 0.86;
+  }
+  to {
+    scale: 1.35;
+  }
+}
+
+/* Let the devices lift out of the colorful panels before the light passes. */
+.work-header.arrive .filters,
+.archive[open] > div {
+  animation: rise 0.55s var(--glide) 0.08s backwards;
+}
+.filters [aria-pressed="true"] {
+  animation: select 0.34s var(--spring);
+}
+@keyframes select {
+  from {
+    scale: 0.88;
+  }
+  to {
+    scale: 1;
+  }
+}
+.project {
+  --wait: 0s;
+  --angle: -14deg;
+}
+.project:nth-child(even) {
+  --angle: 14deg;
+}
+@media (min-width: 761px) {
+  .project:nth-child(even) {
+    --wait: 0.115s;
+  }
+}
+.project.arrive {
+  animation: fade-in 0.56s var(--glide) var(--wait) backwards;
+}
+.project.arrive .studio {
+  animation: rise 0.66s var(--glide) var(--wait) backwards;
+}
+.project.arrive .device {
+  animation: lift-phone 0.94s var(--glide) calc(var(--wait) + 0.06s) backwards;
+}
+@keyframes lift-phone {
+  from {
+    translate: 0 54%;
+    rotate: var(--angle);
+    scale: 0.85;
+  }
+  to {
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1;
+  }
+}
+.project.arrive .studio::after {
+  animation: sweep 3s ease-out calc(var(--wait) + 0.12s) backwards;
+}
+.project.arrive .title-row button span {
+  animation: land 0.56s var(--spring) calc(var(--wait) + 0.22s) backwards;
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-motion="on"] .studio {
+    transform: perspective(950px) rotateX(calc(-9deg * var(--py, 0))) rotateY(calc(11deg * var(--px, 0)));
+    transition: transform 0.28s ease-out;
+  }
+  [data-motion="on"] .project:hover .device {
+    transform: translate(calc(var(--px, 0) * 14%), calc(-3% + var(--py, 0) * 9%)) rotate(0);
+  }
+}
+.project:active .studio {
+  scale: 0.98;
+}
+.case[open] {
+  animation: show-case 0.4s var(--glide) backwards;
+}
+@keyframes show-case {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.case[open]::backdrop {
+  animation: fade-in 0.28s ease-out backwards;
+}
+.case.leaving::backdrop {
+  animation: fade-in 0.18s ease-in reverse forwards;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.case-copy :is(small, h2, p, li) {
+  animation: rise 0.45s var(--glide) 0.04s backwards;
+}
+.case-copy li:nth-child(2) {
+  animation-delay: 0.09s;
+}
+.case-copy li:nth-child(3) {
+  animation-delay: 0.14s;
+}
+.playground .device {
+  animation: demo 0.6s var(--glide) backwards;
+}
+@keyframes demo {
+  from {
+    opacity: 0.25;
+    transform: translateY(30px) rotate(5deg) scale(0.89);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.playground button {
+  transition: scale 0.15s ease-out;
+}
+.playground button:active {
+  scale: 0.93;
+}
+.playground :is(.bubble.outgoing, .task span svg, .device-blood .mini-row, .device-hisab .mini-row) {
+  animation: reply 0.28s var(--glide);
+}
+@keyframes reply {
+  from {
+    opacity: 0;
+    scale: 0.88;
+    translate: 0 6px;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    translate: 0;
+  }
+}
+.contact [role="status"]:not(:empty) {
+  animation: reply 0.32s var(--spring);
+}
+nav.open {
+  animation: menu-drop 0.35s var(--glide) backwards;
+}
+@keyframes menu-drop {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+.nav-tools button svg {
+  animation: land 0.44s var(--spring);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: none;
+}
+::view-transition-new(root) {
+  animation: change-theme 0.62s cubic-bezier(0.46, 0, 0.15, 1) both;
+}
+@keyframes change-theme {
+  from {
+    clip-path: circle(0 at var(--switch-x) var(--switch-y));
+  }
+  to {
+    clip-path: circle(145vmax at var(--switch-x) var(--switch-y));
+  }
+}

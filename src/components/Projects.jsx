@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { FiArrowUpRight, FiGithub, FiPlus, FiArrowDown, FiX, FiRotateCcw } from "react-icons/fi";
 import { projects, moreWork, github } from "../data/data";
+import { useEntrances, followPointer, resetPointer } from "../motion";
 import Device from "./Device";
 import "./projects.css";
 
@@ -14,6 +15,24 @@ function ProjectDialog({ project, onClose }) {
   function showPreview() {
     preview.current.focus({ preventScroll: true });
     preview.current.scrollIntoView({ block: "start" });
+  }
+  function dismiss(event) {
+    event.preventDefault();
+    const node = dialog.current;
+    if (document.documentElement.dataset.motion !== "on" || !node.animate) {
+      onClose();
+      return;
+    }
+    if (node.classList.contains("leaving")) return;
+    node.classList.add("leaving");
+    const exit = node.animate(
+      [
+        { opacity: 1, transform: "none" },
+        { opacity: 0, transform: "translateY(14px) scale(.965)" },
+      ],
+      { duration: 180, easing: "ease-in", fill: "forwards" },
+    );
+    exit.onfinish = onClose;
   }
   const [revision, setRevision] = useState(0);
   useLayoutEffect(() => {
@@ -33,13 +52,13 @@ function ProjectDialog({ project, onClose }) {
       aria-labelledby="case-title"
       className="case"
       style={palette(project)}
-      onCancel={onClose}
+      onCancel={dismiss}
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) dismiss(e);
       }}
     >
       <div className="case-scroll">
-        <button aria-label="Close project" className="icon-button dismiss" onClick={onClose}>
+        <button aria-label="Close project" className="icon-button dismiss" onClick={dismiss}>
           <FiX />
         </button>
         <div className="case-copy">
@@ -97,6 +116,8 @@ function ProjectDialog({ project, onClose }) {
 export default function Projects() {
   const [filter, setFilter] = useState("All");
   const [current, setCurrent] = useState(null);
+  const grid = useRef(null);
+  useEntrances(grid, ".project", filter);
   const filtered = projects.filter((p) => filter === "All" || p.platform === filter);
   return (
     <section id="projects" className="section wrap work">
@@ -116,9 +137,15 @@ export default function Projects() {
           ))}
         </div>
       </div>
-      <div className="projects">
+      <div className="projects" ref={grid}>
         {filtered.map((project) => (
-          <article key={project.id} style={palette(project)} className={"project project-" + project.id}>
+          <article
+            key={filter + project.id}
+            onPointerMove={followPointer}
+            onPointerLeave={resetPointer}
+            style={palette(project)}
+            className={"project project-" + project.id}
+          >
             <div className="studio" aria-hidden="true">
               <div className="print" />
               <span className="studio-name">{project.title}</span>
