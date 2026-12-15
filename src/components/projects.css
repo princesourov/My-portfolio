@@ -114,7 +114,24 @@
   margin: 22px 0 6px;
 }
 .title-row h3 {
-  width: 100%;
+  flex: 1;
+}
+.project-source {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -6px -10px -6px 6px;
+  color: var(--muted);
+  font-size: 20px;
+  border-radius: 50%;
+}
+.project-source:hover,
+.project-source:focus-visible {
+  color: var(--lime);
+  background: var(--shade);
 }
 .title-row button {
   text-align: left;

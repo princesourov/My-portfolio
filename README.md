@@ -24,6 +24,8 @@ npm run build
 npm run preview
 ```
 
+Run the full npm build before deploying. After Vite bundles the client, `scripts/prerender.mjs` renders the React page and adds structured data to `dist/index.html`. The initial HTML includes the profile, links, projects, education and skills even when JavaScript is off. The browser hydrates it to enable motion and interactions.
+
 Deploy the contents of `dist/` at the site root. Fonts, portraits, the social preview and the résumé are served with the site. No environment variables or API keys are needed.
 
 ## Update the portfolio
@@ -35,6 +37,12 @@ Deploy the contents of `dist/` at the site root. Fonts, portraits, the social pr
 - Edit the grouped skills and descriptions in `src/components/Skills.jsx`. The matching vector symbols in `SkillIcons.jsx` combine Devicons, React Icons and custom illustrations. Use the same skill ID in both files.
 - Edit the shared theme and responsive layout in `src/index.css`. Project artwork and preview styles live in `src/components/projects.css`.
 - Keep `public/resume.pdf`, `public/social.jpg` (1200 × 630), the metadata in `index.html` and the sitemap in sync with the published site.
+
+## Timeline and search
+
+The timeline links each institution to its website. Its images in `public/institutes/` are the [Creative IT Institute header logo](https://www.creativeitinstitute.com/images/website/image_855912_6ae1c03c355b1.webp), the supplied BUBT crest and the [Kurigram Polytechnic Institute crest](https://bn.wikipedia.org/wiki/চিত্র:কুড়িগ্রাম_সরকারি_পলিটেকনিক_ইনস্টিটিউটের_লোগো.jpg) sourced from the institute’s LinkedIn page via Bangla Wikipedia. These marks belong to their respective institutions.
+
+The profile and software metadata use the same timeline, social links and repositories as the visible page. If the domain changes, update `scripts/prerender.mjs`, `index.html`, `public/robots.txt` and `public/sitemap.xml`. The site is a single page, so its sections have fragment links and share a canonical URL.
 
 ## Motion
 

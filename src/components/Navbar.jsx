@@ -12,12 +12,16 @@ const links = {
 };
 
 export default function Navbar() {
-  const [theme, setTheme] = useState(document.documentElement.dataset.theme);
+  const [theme, setTheme] = useState(null);
   const [active, setActive] = useState("hero");
   const [open, setOpen] = useState(false);
   const toggleRef = useRef(null);
 
   useLayoutEffect(() => {
+    if (!theme) {
+      setTheme(document.documentElement.dataset.theme || "dark");
+      return;
+    }
     document.documentElement.dataset.theme = theme;
     document.querySelector('meta[name="theme-color"]').content =
       theme === "dark" ? "#101112" : "#fafbf6";
@@ -67,7 +71,7 @@ export default function Navbar() {
     };
   }, [open]);
 
-  const dark = theme === "dark";
+  const dark = theme !== "light";
   function swapTheme(event) {
     const root = document.documentElement;
     const change = () => setTheme(dark ? "light" : "dark");

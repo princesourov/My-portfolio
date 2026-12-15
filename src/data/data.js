@@ -139,28 +139,36 @@ export const moreWork = [
 ];
 
 export const journey = [
-  [
-    "Development",
-    "Independent Android developer",
-    "Dhaka, Bangladesh",
-    "I build and maintain apps for personal finance, order tracking and campus communities.",
-  ],
-  [
-    "Training",
-    "Android app development",
-    "Creative IT Institute, Dhaka",
-    "Industrial attachment focused on Android development with Kotlin.",
-  ],
-  [
-    "University",
-    "B.Sc. in Computer Science & Engineering",
-    "Bangladesh University of Business and Technology",
-    "Currently studying at BUBT and participating in the university IT Club.",
-  ],
-  [
-    "Diploma",
-    "Diploma in Engineering",
-    "Kurigram Polytechnic Institute",
-    "Computer Science & Technology",
-  ],
+  {
+    type: "Development",
+    title: "Independent Android developer",
+    place: "Dhaka, Bangladesh",
+    body: "I build and maintain apps for personal finance, order tracking and campus communities.",
+    logo: "/favicon.svg",
+    url: "#projects",
+  },
+  {
+    type: "Training",
+    title: "Android app development",
+    place: "Creative IT Institute, Dhaka",
+    body: "Industrial attachment focused on Android development with Kotlin.",
+    logo: "/institutes/creative-it.webp",
+    url: "https://www.creativeitinstitute.com/",
+  },
+  {
+    type: "University",
+    title: "B.Sc. in Computer Science & Engineering",
+    place: "Bangladesh University of Business and Technology",
+    body: "Currently studying at BUBT and participating in the university IT Club.",
+    logo: "/institutes/bubt.webp",
+    url: "https://www.bubt.edu.bd/",
+  },
+  {
+    type: "Diploma",
+    title: "Diploma in Engineering",
+    place: "Kurigram Polytechnic Institute",
+    body: "Computer Science & Technology",
+    logo: "/institutes/kurigram.jpg",
+    url: "https://kurigram.polytech.gov.bd/",
+  },
 ];

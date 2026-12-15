@@ -1,25 +1,29 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-motion="off">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Iqbal Hossain Sourov — Android Developer in Dhaka</title>
+    <title>Iqbal Hossain Sourov | Android Developer in Dhaka, Bangladesh</title>
+    <meta name="author" content="Iqbal Hossain Sourov" />
     <meta
       name="description"
-      content="Explore Android apps by Iqbal Hossain Sourov, a Kotlin developer in Dhaka, Bangladesh. Try interactive previews of Hisab, Nestify and KPI Blood Bond."
+      content="Iqbal Hossain Sourov is an Android developer in Dhaka, Bangladesh. Explore his Kotlin apps, including Hisab, Nestify and KPI Blood Bond, and see the source code."
     />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://www.iqbalhossain.codes/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" as="image" href="/hero.jpg" />
     <meta name="theme-color" content="#101112" />
-    <meta property="og:title" content="Iqbal Hossain Sourov — Android Developer" />
+    <meta property="og:site_name" content="Iqbal Hossain Sourov" />
+    <meta property="og:title" content="Iqbal Hossain Sourov | Android Developer" />
     <meta
       property="og:description"
-      content="Native Android apps from Dhaka. Explore the work, try a preview and see the code."
+      content="Explore my Kotlin apps for personal finance, small businesses and campus communities. Try the demos or browse the source code."
     />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="profile" />
     <meta property="og:url" content="https://www.iqbalhossain.codes/" />
     <meta property="og:image" content="https://www.iqbalhossain.codes/social.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
@@ -27,35 +31,40 @@
       content="Iqbal Hossain Sourov, Android developer in Dhaka, Bangladesh"
     />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Iqbal Hossain Sourov | Android Developer" />
+    <meta
+      name="twitter:description"
+      content="Explore my Android apps, try interactive demos and view my work on GitHub."
+    />
+    <meta name="twitter:image" content="https://www.iqbalhossain.codes/social.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Iqbal Hossain Sourov, Android developer in Dhaka, Bangladesh"
+    />
     <script>
       try {
         if (localStorage.getItem("sourov-theme") === "light")
           document.documentElement.dataset.theme = "light";
       } catch {}
     </script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Iqbal Hossain Sourov",
-        "alternateName": "Md. Iqbal Hossain",
-        "url": "https://www.iqbalhossain.codes/",
-        "jobTitle": "Android Developer",
-        "sameAs": [
-          "https://github.com/princesourov",
-          "https://www.linkedin.com/in/iqbal-hossain-sourov",
-          "https://www.instagram.com/sourovsphere/"
-        ]
-      }
-    </script>
   </head>
   <body>
     <div id="root"></div>
-    <noscript
-      >Iqbal Hossain Sourov, Android developer in Dhaka, Bangladesh.
-      <a href="/resume.pdf">Download résumé</a> · <a href="https://github.com/princesourov">GitHub</a> ·
-      <a href="mailto:Contact@iqbalhossain.codes">Contact@iqbalhossain.codes</a> ·
-      <a href="mailto:princesourov41@gmail.com">princesourov41@gmail.com</a>
+    <noscript>
+      <style>
+        .motion-switch,
+        header button,
+        .filters,
+        .photo-switch,
+        .email-pill button,
+        .title-row button span {
+          display: none;
+        }
+        .title-row button,
+        .skill {
+          pointer-events: none;
+        }
+      </style>
     </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>

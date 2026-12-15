@@ -28,10 +28,10 @@ export default function Hero({ motion }) {
               Dhaka, Bangladesh
             </span>
           </div>
-          <h1 id="name">
+          <h1 id="name" aria-label="Iqbal Hossain Sourov">
             <span className="first-name">
               <span>Iqbal</span> <span>Hossain</span>
-            </span>
+            </span>{" "}
             <br />
             <span className="last-name">
               Sourov<span className="period">.</span>

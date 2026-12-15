@@ -1,7 +1,7 @@
 import { useLayoutEffect, useState } from "react";
 
-const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-const root = document.documentElement;
+const reduced = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)");
+const root = typeof document !== "undefined" && document.documentElement;
 
 function readMotion() {
   try {
@@ -14,9 +14,13 @@ function readMotion() {
 }
 
 export function useMotion() {
-  const [enabled, setEnabled] = useState(readMotion);
+  const [enabled, setEnabled] = useState(null);
 
   useLayoutEffect(() => {
+    if (enabled === null) {
+      setEnabled(readMotion());
+      return;
+    }
     root.dataset.motion = enabled ? "on" : "off";
   }, [enabled]);
 
@@ -37,7 +41,7 @@ export function useMotion() {
     }
   }
 
-  return { enabled, toggle };
+  return { enabled: enabled ?? false, toggle };
 }
 
 // Replay entrances only after the whole item has left the viewport.

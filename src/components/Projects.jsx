@@ -179,6 +179,7 @@ export default function Projects() {
       <div className="projects">
         {filtered.map((project) => (
           <article
+            id={project.id}
             key={filter + project.id}
             onPointerMove={followPointer}
             onPointerLeave={resetPointer}
@@ -203,6 +204,16 @@ export default function Projects() {
                   </span>
                 </button>
               </h3>
+              <a
+                className="project-source"
+                href={github + "/" + project.repo}
+                aria-label={project.title + " source code on GitHub"}
+                title="View source on GitHub"
+                rel="noreferrer"
+                target="_blank"
+              >
+                <FiGithub aria-hidden />
+              </a>
             </div>
             <p>{project.summary}</p>
             <TechBadges items={project.tech.slice(0, 3)} />

@@ -5,7 +5,9 @@ export default function Footer() {
   return (
     <footer>
       <div className="wrap footer-inner">
-        <span>© {new Date().getFullYear()} Iqbal Hossain Sourov</span>
+        <span>
+          © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Iqbal Hossain Sourov
+        </span>
         <Socials />
         <a href="#hero">
           Back to top <FiArrowUp aria-hidden />

@@ -18,7 +18,7 @@ function LibraryPhotos() {
         <img
           className="library-portrait"
           src="/library-portrait.webp"
-          alt="Sourov standing in front of library bookshelves"
+          alt="Iqbal Hossain Sourov in the library"
           loading="lazy"
           width="1024"
           height="1536"
@@ -59,9 +59,9 @@ export default function About() {
             Hi, I’m Sourov<span>.</span>
           </h2>
           <p>
-            I’m an Android developer and CSE student at BUBT in Dhaka. My path into software started at
-            Kurigram Polytechnic Institute, where I built an app to help people on campus find blood
-            donors.
+            My name is Md. Iqbal Hossain. I build Android apps with Kotlin and study Computer Science and
+            Engineering at BUBT in Dhaka, Bangladesh. At Kurigram Polytechnic Institute, I built KPI
+            Blood Bond to help students find blood donors on campus.
           </p>
           <p>
             These days I’m working on the little details that make an app useful every day, like keeping
