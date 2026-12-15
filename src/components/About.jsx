@@ -1,3 +1,4 @@
+import { useSite } from "../site";
 import { useState } from "react";
 import { FiArrowDown, FiArrowRight } from "react-icons/fi";
 import { Resume } from "./Common";
@@ -49,27 +50,32 @@ function LibraryPhotos() {
 }
 
 export default function About() {
+  const { t } = useSite();
   return (
     <section className="section about" id="about">
       <div className="wrap about-inner">
         <LibraryPhotos />
         <div className="bio">
-          <div className="eyebrow">About me</div>
+          <div className="eyebrow">{t("About me", "আমার পরিচয়")}</div>
           <h2>
-            Hi, I’m Sourov<span>.</span>
+            {t("Hi, I’m Sourov", "আমি সৌরভ")}
+            <span>.</span>
           </h2>
           <p>
-            My name is Md. Iqbal Hossain. I build Android apps with Kotlin and study Computer Science and
-            Engineering at BUBT in Dhaka, Bangladesh. At Kurigram Polytechnic Institute, I built KPI
-            Blood Bond to help students find blood donors on campus.
+            {t(
+              "My name is Md. Iqbal Hossain. I build Android apps with Kotlin and study Computer Science and Engineering at BUBT in Dhaka, Bangladesh. At Kurigram Polytechnic Institute, I built KPI Blood Bond to help students find blood donors on campus.",
+              "আমার নাম মো. ইকবাল হোসাইন। ঢাকায় বিইউবিটিতে কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং পড়ছি। কুড়িগ্রাম পলিটেকনিকে পড়ার সময় শিক্ষার্থীদের জন্য KPI Blood Bond অ্যাপ বানিয়েছি।",
+            )}
           </p>
           <p>
-            These days I’m working on the little details that make an app useful every day, like keeping
-            a ledger accurate offline or making a shop’s next delivery easier to track.
+            {t(
+              "These days I’m working on the little details that make an app useful every day, like keeping a ledger accurate offline or making a shop’s next delivery easier to track.",
+              "আমার কাজের বড় একটা অংশ হলো ছোট ছোট সমস্যা সমাধান করা। যেমন ইন্টারনেট ছাড়াও হিসাব ঠিক রাখা কিংবা দোকানের পরের ডেলিভারি খুঁজে পাওয়া সহজ করা।",
+            )}
           </p>
           <div className="actions">
             <a className="button primary" href="#skills">
-              Explore skills <FiArrowDown aria-hidden />
+              {t("Explore skills", "দক্ষতা দেখো")} <FiArrowDown aria-hidden />
             </a>
             <Resume />
           </div>

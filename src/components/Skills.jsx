@@ -1,3 +1,4 @@
+import { useSite } from "../site";
 import { useState } from "react";
 import { FiCheck, FiCode, FiDatabase } from "react-icons/fi";
 import { SiAndroid } from "react-icons/si";
@@ -96,7 +97,29 @@ const groups = [
 
 const sequence = groups.flatMap((group) => group.skills);
 
+const skillsBn = [
+  "Hisab আর Nestify-এর মতো নেটিভ অ্যাপ বানাই কোটলিনে।",
+  "অবজেক্ট ওরিয়েন্টেড প্রোগ্রামিং ও অ্যান্ড্রয়েড ডেভেলপমেন্ট।",
+  "এই সাইটের ইন্টার‌্যাক্টিভ ডেমোতে জাভাস্ক্রিপ্ট ব্যবহার করেছি।",
+  "পয়েন্টার, মেমোরি ও ফাইল নিয়ে কাজ করি।",
+  "ক্লাস, ইনহেরিট্যান্স ও অপারেটর ওভারলোডিংয়ের চর্চা।",
+  "স্ক্রিপ্ট লেখা, ডেটা প্রসেসিং ও অটোমেশন।",
+  "অ্যাপের লেআউট, রং ও স্টাইল তৈরি করি।",
+  "স্ক্রিন, লজিক আর ডেটা আলাদা করে রাখার পদ্ধতি।",
+  "অ্যাপের বিভিন্ন অংশে প্রয়োজনীয় ডিপেন্ডেন্সি যোগ করি।",
+  "ফ্র্যাগমেন্টের সাধারণ সেটআপ আর ভিউ বাইন্ডিং এক জায়গায় রাখি।",
+  "অ্যাপে হালকা ভেক্টর অ্যানিমেশন ব্যবহার করি।",
+  "একই কোটলিন কোড একাধিক প্ল্যাটফর্মে ব্যবহারের উপায়।",
+  "সহজ নেভিগেশন ও পাঠযোগ্য ইন্টারফেস ডিজাইন করি।",
+  "স্ক্রিনের ডেটা আর অবস্থা ধরে রাখতে ব্যবহার করি।",
+  "নকশা ও কম্পোনেন্টের সামঞ্জস্য বজায় রাখি।",
+  "Hisab-এর লেনদেন অফলাইনে সংরক্ষণ করি।",
+  "ক্লাউডে ডকুমেন্ট ও কালেকশনে তথ্য রাখা যায়।",
+  "Kotha-তে দুই পাশের বার্তা আপডেট রাখি।",
+  "ওয়েব এপিআইয়ের সঙ্গে অ্যান্ড্রয়েড অ্যাপের সংযোগ তৈরি করি।",
+];
 function Spotlight({ skill }) {
+  const { t } = useSite();
   const [id, name, , detail] = skill;
   return (
     <div className="skill-feature">
@@ -118,13 +141,14 @@ function Spotlight({ skill }) {
       </div>
       <div className="skill-caption">
         <h3>{name}</h3>
-        <p>{detail}</p>
+        <p>{t(detail, skillsBn[sequence.indexOf(skill)])}</p>
       </div>
     </div>
   );
 }
 
 export default function Skills() {
+  const { t } = useSite();
   const [selected, setSelected] = useState(sequence[0]);
   const [replay, setReplay] = useState(0);
   return (
@@ -136,9 +160,10 @@ export default function Skills() {
     >
       <div className="wrap skill-layout">
         <div className="skill-intro">
-          <div className="eyebrow">Skills</div>
+          <div className="eyebrow">{t("Skills", "দক্ষতা")}</div>
           <h2 id="skills-title">
-            My toolkit<span>.</span>
+            {t("My toolkit", "আমার টুলকিট")}
+            <span>.</span>
           </h2>
         </div>
         <div className="skill-preview" aria-live="polite" aria-atomic="true">
@@ -149,7 +174,12 @@ export default function Skills() {
             <div className="skill-group" key={title}>
               <h3>
                 <Icon aria-hidden />
-                {title}
+                {t(
+                  title,
+                  { Languages: "প্রোগ্রামিং ভাষা", Android: "অ্যান্ড্রয়েড", "Data & APIs": "ডেটা ও এপিআই" }[
+                    title
+                  ],
+                )}
               </h3>
               <ul>
                 {skills.map((skill, index) => {

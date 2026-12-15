@@ -1,3 +1,4 @@
+import { useSite } from "../site";
 import { FiArrowDownRight, FiMapPin } from "react-icons/fi";
 import { SiKotlin, SiAndroidstudio, SiFirebase, SiGit, SiFigma, SiReact } from "react-icons/si";
 import { Resume, Socials } from "./Common";
@@ -14,6 +15,7 @@ const tools = [
 ];
 
 export default function Hero({ motion }) {
+  const { t } = useSite();
   return (
     <section id="hero" className="hero" aria-labelledby="name">
       <div className="wrap hero-inner" onPointerMove={followPointer} onPointerLeave={resetPointer}>
@@ -21,11 +23,11 @@ export default function Hero({ motion }) {
           <div className="meta">
             <span className="availability">
               <i />
-              Available for work
+              {t("Available for work", "কাজের জন্য প্রস্তুত")}
             </span>
             <span>
               <FiMapPin aria-hidden />
-              Dhaka, Bangladesh
+              {t("Dhaka, Bangladesh", "ঢাকা, বাংলাদেশ")}
             </span>
           </div>
           <h1 id="name" aria-label="Iqbal Hossain Sourov">
@@ -41,12 +43,20 @@ export default function Hero({ motion }) {
         <Portrait enabled={motion.enabled} />
         <div className="hero-detail">
           <p>
-            <strong>Android Developer</strong> building Kotlin apps for everyday tasks, from tracking
-            spending to managing shop orders.
+            {t(
+              <>
+                <strong>Android Developer</strong> building Kotlin apps for everyday tasks, from tracking
+                spending to managing shop orders.
+              </>,
+              <>
+                <strong>অ্যান্ড্রয়েড ডেভেলপার।</strong> কোটলিন দিয়ে ব্যক্তিগত হিসাব থেকে দোকানের অর্ডার
+                সামলানোর অ্যাপ বানাই।
+              </>,
+            )}
           </p>
           <div className="actions">
             <a className="button primary" href="#projects">
-              View projects <FiArrowDownRight aria-hidden />
+              {t("View projects", "প্রজেক্ট দেখো")} <FiArrowDownRight aria-hidden />
             </a>
             <Resume />
           </div>
@@ -65,7 +75,7 @@ export default function Hero({ motion }) {
                 <i />
                 <i />
               </span>
-              Motion {motion.enabled ? "on" : "off"}
+              {motion.enabled ? t("Motion on", "মোশন চালু") : t("Motion off", "মোশন বন্ধ")}
             </button>
           </div>
         </div>

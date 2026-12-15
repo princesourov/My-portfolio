@@ -1,6 +1,7 @@
+import { useSite } from "../site";
 import { useLayoutEffect, useRef, useState } from "react";
 import { FiArrowUpRight, FiGithub, FiPlus, FiArrowDown, FiX, FiRotateCcw } from "react-icons/fi";
-import { projects, moreWork, github } from "../data/data";
+import { moreWork, github } from "../data/data";
 import { useEntrances, followPointer, resetPointer } from "../motion";
 import Device from "./Device";
 import { SkillIcon } from "./SkillIcons";
@@ -22,7 +23,7 @@ const technologies = {
   "REST API": ["api", "#63a2ff"],
 };
 
-function TechBadges({ items }) {
+export function TechBadges({ items }) {
   return (
     <div className="project-tech" role="list" aria-label="Technologies">
       {items.map((name, index) => {
@@ -48,6 +49,7 @@ function palette(project) {
 }
 
 function ProjectDialog({ project, onClose }) {
+  const { t, link } = useSite();
   const dialog = useRef(null);
   const preview = useRef(null);
   function showPreview() {
@@ -116,8 +118,11 @@ function ProjectDialog({ project, onClose }) {
           </ul>
           <TechBadges items={project.tech} />
           <div className="case-actions">
+            <a className="button secondary" href={link("/projects/" + project.id)}>
+              {t("Case study", "কেস স্টাডি")} <FiArrowUpRight />
+            </a>
             <button className="button secondary try-demo" onClick={showPreview}>
-              Try demo <FiArrowDown aria-hidden />
+              {t("Try demo", "ডেমো দেখো")} <FiArrowDown aria-hidden />
             </button>
             <a
               className="button primary"
@@ -125,7 +130,7 @@ function ProjectDialog({ project, onClose }) {
               target="_blank"
               rel="noreferrer"
             >
-              <FiGithub aria-hidden /> View source <FiArrowUpRight aria-hidden />
+              <FiGithub aria-hidden /> {t("View source", "সোর্স কোড")} <FiArrowUpRight aria-hidden />
             </a>
           </div>
         </div>
@@ -137,15 +142,15 @@ function ProjectDialog({ project, onClose }) {
           aria-label="Interactive preview"
         >
           <div className="preview-head">
-            <b>Interactive preview</b>
+            <b>{t("Interactive preview", "ডেমো")}</b>
             <button onClick={() => setRevision(revision + 1)}>
               <FiRotateCcw aria-hidden />
-              Reset
+              {t("Reset", "রিসেট")}
             </button>
           </div>
           <p>{project.tryIt}</p>
           <Device key={revision} id={project.id} interactive />
-          <small>Interface concept · Sample data only</small>
+          <small>{t("Interface concept · Sample data only", "নমুনা ডেটা দিয়ে তৈরি প্রিভিউ")}</small>
         </div>
       </div>
     </dialog>
@@ -153,6 +158,7 @@ function ProjectDialog({ project, onClose }) {
 }
 
 export default function Projects() {
+  const { work: projects, t, link, bn } = useSite();
   const [filter, setFilter] = useState("All");
   const [current, setCurrent] = useState(null);
   const section = useRef(null);
@@ -162,16 +168,25 @@ export default function Projects() {
     <section ref={section} id="projects" className="section wrap work">
       <div className="work-header">
         <div>
-          <div className="eyebrow">Portfolio</div>
+          <div className="eyebrow">{t("Portfolio", "পোর্টফোলিও")}</div>
           <h2>
-            Selected work<span>.</span>
+            {t("Selected work", "নির্বাচিত কাজ")}
+            <span>.</span>
           </h2>
-          <p>Open a project to try a demo or explore the code.</p>
+          <p>
+            {t(
+              "Open a project to try a demo or explore the code.",
+              "ডেমো বা কোড দেখতে প্রজেক্ট খুলে দেখো।",
+            )}{" "}
+            <a className="screens-link" href="#showcase">
+              {t("App gallery", "অ্যাপ গ্যালারি")} ↓
+            </a>
+          </p>
         </div>
         <div className="filters" role="group" aria-label="Filter projects">
           {["All", "Android", "Web"].map((label) => (
             <button key={label} aria-pressed={filter === label} onClick={() => setFilter(label)}>
-              {label}
+              {label === "All" ? t("All", "সব") : label}
             </button>
           ))}
         </div>
@@ -194,7 +209,7 @@ export default function Projects() {
             <div className="title-row">
               <h3>
                 <button
-                  aria-label={"Explore " + project.title}
+                  aria-label={t("Explore " + project.title, project.title + " দেখো")}
                   aria-haspopup="dialog"
                   onClick={() => setCurrent(project)}
                 >
@@ -217,19 +232,34 @@ export default function Projects() {
             </div>
             <p>{project.summary}</p>
             <TechBadges items={project.tech.slice(0, 3)} />
+            <a
+              href={link("/projects/" + project.id)}
+              className="study-link text-link"
+              aria-label={t("Read case study", "কেস স্টাডি পড়ো") + " · " + project.title}
+            >
+              {t("Read case study", "কেস স্টাডি পড়ো")} <FiArrowUpRight />
+            </a>
           </article>
         ))}
       </div>
       {filter !== "Web" && (
         <details className="archive">
           <summary>
-            More Android projects <FiPlus aria-hidden />
+            {t("More Android projects", "আরও অ্যান্ড্রয়েড প্রজেক্ট")} <FiPlus aria-hidden />
           </summary>
           <div>
-            {moreWork.map(([title, text, tools]) => (
+            {moreWork.map(([title, text, tools], i) => (
               <article key={title}>
                 <h3>{title}</h3>
-                <p>{text}</p>
+                <p>
+                  {bn
+                    ? [
+                        "স্মৃতি আর বিশেষ তারিখ রাখার ফটো জার্নাল।",
+                        "চার্ট ও ফিল্টারে ব্যক্তিগত খরচের হিসাব।",
+                        "তাপমাত্রা, আর্দ্রতা ও সূর্যোদয়ের সময়সহ আবহাওয়ার পূর্বাভাস।",
+                      ][i]
+                    : text}
+                </p>
                 <TechBadges items={tools} />
               </article>
             ))}

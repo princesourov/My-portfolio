@@ -1,9 +1,11 @@
+import { useSite } from "../site";
 import { FiGithub, FiInstagram, FiLinkedin, FiFacebook, FiDownload } from "react-icons/fi";
 import { socials } from "../data/data";
 
 export function Brand() {
+  const { section } = useSite();
   return (
-    <a className="brand" href="#hero" aria-label="Sourov, back to top">
+    <a className="brand" href={section("hero")} aria-label="Sourov, back to top">
       <svg viewBox="0 0 40 34" fill="currentColor" aria-hidden="true">
         <path d="M14 1h26l-5.7 8.2H18l-2.4 3.5H36L22 33H0l5.7-8.2h12.2l2.5-3.6H0Z" />
       </svg>
@@ -38,9 +40,10 @@ export function Socials() {
 }
 
 export function Resume() {
+  const { t } = useSite();
   return (
     <a className="button secondary" href="/resume.pdf" download="Iqbal-Hossain-Sourov-Resume.pdf">
-      Résumé <FiDownload aria-hidden />
+      {t("Résumé", "সিভি")} <FiDownload aria-hidden />
     </a>
   );
 }

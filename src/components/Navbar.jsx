@@ -1,17 +1,23 @@
+import { useSite } from "../site";
 import { flushSync } from "react-dom";
 import { useState, useRef, useEffect, useLayoutEffect } from "react";
 import { FiArrowUpRight, FiMenu, FiX, FiSun, FiMoon } from "react-icons/fi";
 import { Brand } from "./Common";
 
-const links = {
-  hero: "Home",
-  projects: "Projects",
-  about: "About",
-  skills: "Skills",
-  experience: "Experience",
-};
-
 export default function Navbar() {
+  const { bn, t, page, section, other } = useSite();
+  const links = {
+    hero: t("Home", "হোম"),
+    projects: t("Projects", "প্রজেক্ট"),
+    showcase: t("Showcase", "স্ক্রিনশট"),
+    services: t("Services", "সেবা"),
+    about: t("About", "পরিচিতি"),
+    skills: t("Skills", "দক্ষতা"),
+    activity: t("GitHub", "গিটহাব"),
+    experience: t("Experience", "অভিজ্ঞতা"),
+    notes: t("Blog", "ব্লগ"),
+  };
+
   const [theme, setTheme] = useState(null);
   const [active, setActive] = useState("hero");
   const [open, setOpen] = useState(false);
@@ -33,6 +39,10 @@ export default function Navbar() {
   }, [theme]);
 
   useEffect(() => {
+    if (page !== "/") {
+      setActive(page.startsWith("/notes/") ? "notes" : "projects");
+      return;
+    }
     const sections = [...Object.keys(links), "contact"].map((id) => document.getElementById(id));
     const update = () => {
       const visible = sections.filter(
@@ -105,12 +115,28 @@ export default function Navbar() {
         </button>
         <nav aria-label="Main" id="navigation" className={open ? "open" : ""}>
           {Object.entries(links).map(([id, label]) => (
-            <a key={id} href={"#" + id} aria-current={id === active ? "location" : undefined}>
+            <a
+              key={id}
+              href={section(id)}
+              className={"jump-" + id}
+              aria-current={id === active ? "location" : undefined}
+            >
               {label}
             </a>
           ))}
+          <a className="jump-contact" href={section("contact")}>
+            {t("Contact", "যোগাযোগ")}
+          </a>
         </nav>
         <div className="nav-tools">
+          <a
+            href={other + (page === "/" && active !== "hero" ? "#" + active : "")}
+            className="language"
+            lang={bn ? "en" : "bn"}
+            aria-label={t("বাংলায় দেখুন", "EN · View in English")}
+          >
+            {bn ? "EN" : "বাংলা"}
+          </a>
           <button
             className="icon-button"
             aria-label={dark ? "Use light theme" : "Use dark theme"}
@@ -118,8 +144,8 @@ export default function Navbar() {
           >
             {dark ? <FiSun /> : <FiMoon />}
           </button>
-          <a href="#contact" className="button secondary talk">
-            Let’s talk <FiArrowUpRight aria-hidden />
+          <a href={section("contact")} className="button secondary talk">
+            {t("Let’s talk", "যোগাযোগ")} <FiArrowUpRight aria-hidden />
           </a>
         </div>
       </div>

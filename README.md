@@ -42,7 +42,7 @@ Deploy the contents of `dist/` at the site root. Fonts, portraits, the social pr
 
 The timeline links each institution to its website. Its images in `public/institutes/` are the [Creative IT Institute header logo](https://www.creativeitinstitute.com/images/website/image_855912_6ae1c03c355b1.webp), the supplied BUBT crest and the [Kurigram Polytechnic Institute crest](https://bn.wikipedia.org/wiki/চিত্র:কুড়িগ্রাম_সরকারি_পলিটেকনিক_ইনস্টিটিউটের_লোগো.jpg) sourced from the institute’s LinkedIn page via Bangla Wikipedia. These marks belong to their respective institutions.
 
-The profile and software metadata use the same timeline, social links and repositories as the visible page. If the domain changes, update `scripts/prerender.mjs`, `index.html`, `public/robots.txt` and `public/sitemap.xml`. The site is a single page, so its sections have fragment links and share a canonical URL.
+The profile and software metadata use the same timeline, social links and repositories as the visible page. If the domain changes, update `scripts/prerender.mjs`, `index.html`, `public/robots.txt` and the sitemap generator. Each page has a canonical URL and links to both language versions.
 
 ## Motion
 
@@ -53,3 +53,11 @@ Styles and keyframes live in `src/motion.css`. The helpers in `src/motion.js` ha
 ## Before publishing
 
 Check the navigation at phone and desktop widths. Switch themes and reload, then try the filters and each demo. Test keyboard navigation including Escape, verify the project links, download the résumé, switch library photos, try the skill buttons and check both email addresses.
+
+## English and Bangla pages
+
+The build writes 18 HTML pages and generates the sitemap from the same routes. English uses the site root. Bangla uses `/bn`. The project and note pages are under `/projects` and `/notes` in each language. Vercel serves their extensionless URLs using `cleanUrls`.
+
+- Edit the bilingual technical explanations in `src/data/cases.js`, the writing in `src/data/notes.js` and the gallery in `src/data/shots.js`. Each screenshot comes from the public README of [KPI Blood Bond](https://github.com/princesourov/Blood-Bond-KPI) or [Task Manager](https://github.com/princesourov/Task-Manager-App). Review any new screenshot for personal data before publishing.
+- The contribution calendar uses public GitHub data through `/api/github`, cached for an hour. The dated snapshot in `src/data/github.json` also works on a static-only server. If GitHub changes its calendar markup, check the parser against the public profile before refreshing the snapshot.
+- The contact form prepares a draft for the visitor’s email app. Only the visitor can send it. There is no database or third-party form relay.
