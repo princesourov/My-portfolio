@@ -29,6 +29,7 @@ Deploy the contents of `dist/` at the site root. Fonts, portraits, the social pr
 ## Update the portfolio
 
 - Edit project descriptions, repository names, contact details and the timeline in `src/data/data.js`.
+- Projects and archived work share the technology badges in `Projects.jsx`. Add each technology as an array item and map new names to an SVG in `SkillIcons.jsx`.
 - For a new interactive project, register its screen under its project ID in `src/components/Device.jsx`. The project card and the dialog share that screen.
 - Update the introduction in `Hero.jsx` and `About.jsx`. The SVG outline in `Portrait.jsx` follows the original dimensions of `public/hero.jpg`. Adjust the outline if the photo changes.
 - Edit the grouped skills and descriptions in `src/components/Skills.jsx`. The matching vector symbols in `SkillIcons.jsx` combine Devicons, React Icons and custom illustrations. Use the same skill ID in both files.

@@ -128,13 +128,13 @@ export const moreWork = [
   [
     "Infinitum Amorem",
     "A shared photo journal for couples to keep memories and important dates together.",
-    "Kotlin · Firebase · Glide",
+    ["Kotlin", "Firebase", "Glide"],
   ],
-  ["Money Tracker", "A personal spending log with charts and category filters.", "Kotlin · Room"],
+  ["Money Tracker", "A personal spending log with charts and category filters.", ["Kotlin", "Room"]],
   [
     "Weather App",
     "An API-driven forecast with temperature, humidity and sunrise times.",
-    "Kotlin · REST API",
+    ["Kotlin", "REST API"],
   ],
 ];
 

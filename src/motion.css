@@ -686,6 +686,92 @@
 .project:active .studio {
   scale: 0.98;
 }
+/* Start the sequence when the tags themselves enter the viewport. */
+.tech-badge {
+  --beat: calc(var(--order) * 90ms + var(--wait, 0s));
+  transition:
+    transform 0.32s var(--spring),
+    border-color 0.32s;
+  transition-delay: calc(var(--order) * 36ms);
+}
+.tech-badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 20%,
+    color-mix(in srgb, var(--accent) 23%, transparent),
+    transparent 80%
+  );
+  transform: translateX(-110%);
+  pointer-events: none;
+}
+.project-tech.arrive .tech-badge {
+  animation: tech-arrive 0.5s var(--glide) calc(0.08s + var(--beat)) backwards;
+}
+.project-tech.arrive .skill-icon {
+  animation:
+    tech-pop 0.6s var(--spring) calc(0.16s + var(--beat)) backwards,
+    tech-lift 6s ease-in-out calc(1s + var(--beat) * 2) infinite;
+}
+.project-tech.arrive .tech-badge::after {
+  animation: tech-glint 6s ease-in-out calc(0.8s + var(--beat) * 2) infinite;
+}
+@keyframes tech-arrive {
+  from {
+    opacity: 0;
+    translate: 0 13px;
+    scale: 0.91;
+  }
+  to {
+    opacity: 1;
+    translate: 0;
+    scale: 1;
+  }
+}
+@keyframes tech-pop {
+  from {
+    opacity: 0.2;
+    transform: scale(0.35) rotate(-45deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes tech-lift {
+  0%,
+  15%,
+  100% {
+    translate: 0;
+    rotate: 0deg;
+  }
+  6% {
+    translate: 0 -2px;
+    rotate: -10deg;
+  }
+  10% {
+    translate: 0 1px;
+    rotate: 5deg;
+  }
+}
+@keyframes tech-glint {
+  0% {
+    transform: translateX(-110%);
+  }
+  17%,
+  100% {
+    transform: translateX(110%);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-motion="on"] :is(.project:hover, .project:focus-within) .tech-badge,
+  [data-motion="on"] :is(.case-copy, .archive) .tech-badge:hover {
+    border-color: color-mix(in srgb, var(--accent) 64%, var(--rule));
+    transform: translateY(-3px);
+  }
+}
 .case[open] {
   animation: show-case 0.4s var(--glide) backwards;
 }

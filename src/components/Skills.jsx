@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FiCheck, FiCode, FiDatabase } from "react-icons/fi";
 import { SiAndroid } from "react-icons/si";
-import { SkillIcon, SkillIcons } from "./SkillIcons";
+import { SkillIcon } from "./SkillIcons";
 import "./skills.css";
 
 const groups = [
@@ -134,7 +134,6 @@ export default function Skills() {
       aria-labelledby="skills-title"
       style={{ "--highlight": selected[2] }}
     >
-      <SkillIcons />
       <div className="wrap skill-layout">
         <div className="skill-intro">
           <div className="eyebrow">Skills</div>

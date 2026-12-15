@@ -4,11 +4,24 @@ import Javascript from "devicons-react/icons/JavascriptOriginal";
 import Cpp from "devicons-react/icons/CplusplusOriginal";
 import Python from "devicons-react/icons/PythonOriginal";
 import Xml from "devicons-react/icons/XmlOriginal";
+import Firebase from "devicons-react/icons/FirebaseOriginal";
+import ReactLogo from "devicons-react/icons/ReactOriginal";
+import Vite from "devicons-react/icons/VitejsOriginal";
 import { SiMaterialdesign } from "react-icons/si";
 
-const logos = { kotlin: Kotlin, java: Java, javascript: Javascript, cpp: Cpp, python: Python, xml: Xml };
+const logos = {
+  kotlin: Kotlin,
+  java: Java,
+  javascript: Javascript,
+  cpp: Cpp,
+  python: Python,
+  xml: Xml,
+  firebase: Firebase,
+  react: ReactLogo,
+  vite: Vite,
+};
 
-// Share the same vector artwork at both sizes, including a single set of gradient IDs.
+// All project badges and skill previews share one set of vector symbols and gradient IDs.
 export function SkillIcons() {
   return (
     <svg className="skill-symbols" width="0" height="0" aria-hidden="true" focusable="false">
@@ -18,6 +31,21 @@ export function SkillIcons() {
             <Icon size={48} />
           </g>
         ))}
+        <g id="tech-recycler" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="5" y="3" width="38" height="42" rx="9" fill="#8157dc" />
+          <path d="M13 12h21M13 24h12M13 36h12" fill="none" stroke="#eae0ff" strokeWidth="4.2" />
+          <path d="M35 19v18m-5-5 5 5 5-5" fill="none" stroke="#fff" strokeWidth="3.2" />
+        </g>
+        <g id="tech-glide">
+          <rect x="2" y="5" width="44" height="38" rx="8" fill="#299f86" />
+          <circle cx="32" cy="15" r="4.5" fill="#fff5a6" />
+          <path d="m6 36 13-18 9 13 5-6 9 11Z" fill="#e1ffea" />
+          <path d="m19 18 9 13-4 5H6Z" fill="#8ee4a2" />
+        </g>
+        <g id="tech-api" strokeLinecap="round" strokeLinejoin="round" fill="none" strokeWidth="5">
+          <path d="m14 12-11 12 11 12m20-24 11 12-11 12" stroke="#639bf7" />
+          <path d="m28 7-8 34" stroke="#45cfd2" />
+        </g>
         <g id="tech-c">
           <path fill="#719FD1" d="M24 1 44 12.5v23L24 47 4 35.5v-23Z" />
           <path fill="#2463a6" d="m4 35.5 40-23v23L24 47Z" />

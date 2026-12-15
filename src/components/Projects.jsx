@@ -3,7 +3,45 @@ import { FiArrowUpRight, FiGithub, FiPlus, FiArrowDown, FiX, FiRotateCcw } from 
 import { projects, moreWork, github } from "../data/data";
 import { useEntrances, followPointer, resetPointer } from "../motion";
 import Device from "./Device";
+import { SkillIcon } from "./SkillIcons";
 import "./projects.css";
+
+const technologies = {
+  Kotlin: ["kotlin", "#bd76ff"],
+  Room: ["room", "#58db9f"],
+  ViewModel: ["view", "#58c5f4"],
+  XML: ["xml", "#6bce9a"],
+  Firebase: ["firebase", "#ffad20"],
+  Hilt: ["hilt", "#ff9344"],
+  RecyclerView: ["recycler", "#ad8bff"],
+  MVVM: ["mvvm", "#46dbaf"],
+  React: ["react", "#61dafb"],
+  Vite: ["vite", "#a28aff"],
+  JavaScript: ["javascript", "#f4d83c"],
+  Glide: ["glide", "#67df9b"],
+  "REST API": ["api", "#63a2ff"],
+};
+
+function TechBadges({ items }) {
+  return (
+    <div className="project-tech" role="list" aria-label="Technologies">
+      {items.map((name, index) => {
+        const [id, accent] = technologies[name] ?? ["api", "var(--lime)"];
+        return (
+          <span
+            key={name}
+            role="listitem"
+            className="tech-badge"
+            style={{ "--accent": accent, "--order": index }}
+          >
+            <SkillIcon id={id} />
+            {name}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
 
 function palette(project) {
   return { "--paper": project.accent, "--ink": project.ink };
@@ -45,6 +83,7 @@ function ProjectDialog({ project, onClose }) {
       node.close();
     };
   }, []);
+  useEntrances(dialog, ".project-tech");
 
   return (
     <dialog
@@ -75,7 +114,7 @@ function ProjectDialog({ project, onClose }) {
               <li key={feature}>{feature}</li>
             ))}
           </ul>
-          <p className="tech">{project.tech.join("  ·  ")}</p>
+          <TechBadges items={project.tech} />
           <div className="case-actions">
             <button className="button secondary try-demo" onClick={showPreview}>
               Try demo <FiArrowDown aria-hidden />
@@ -116,11 +155,11 @@ function ProjectDialog({ project, onClose }) {
 export default function Projects() {
   const [filter, setFilter] = useState("All");
   const [current, setCurrent] = useState(null);
-  const grid = useRef(null);
-  useEntrances(grid, ".project", filter);
+  const section = useRef(null);
+  useEntrances(section, ".project, .project-tech", filter);
   const filtered = projects.filter((p) => filter === "All" || p.platform === filter);
   return (
-    <section id="projects" className="section wrap work">
+    <section ref={section} id="projects" className="section wrap work">
       <div className="work-header">
         <div>
           <div className="eyebrow">Portfolio</div>
@@ -137,7 +176,7 @@ export default function Projects() {
           ))}
         </div>
       </div>
-      <div className="projects" ref={grid}>
+      <div className="projects">
         {filtered.map((project) => (
           <article
             key={filter + project.id}
@@ -166,11 +205,7 @@ export default function Projects() {
               </h3>
             </div>
             <p>{project.summary}</p>
-            <div className="project-tech">
-              {project.tech.slice(0, 3).map((t) => (
-                <span key={t}>{t}</span>
-              ))}
-            </div>
+            <TechBadges items={project.tech.slice(0, 3)} />
           </article>
         ))}
       </div>
@@ -184,7 +219,7 @@ export default function Projects() {
               <article key={title}>
                 <h3>{title}</h3>
                 <p>{text}</p>
-                <span>{tools}</span>
+                <TechBadges items={tools} />
               </article>
             ))}
           </div>
