@@ -698,3 +698,75 @@
     font-size: min(15px, 4.6vw);
   }
 }
+
+/* Adda Jomuk */
+.project-adda-jomuk .studio-name {
+  font-size: 15cqw;
+}
+.live-project-link {
+  margin-inline-start: 1.25rem;
+}
+.live-project-features {
+  display: grid;
+  gap: 8px;
+  padding-inline-start: 1.2em;
+  list-style: disc;
+  color: var(--muted);
+}
+.adda-screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  font-family: "Noto Bangla", "DM Sans", system-ui, sans-serif;
+}
+.adda-poster {
+  display: grid;
+  justify-items: center;
+  gap: .35em;
+  padding: 1em .5em;
+  background: #ffdc73;
+  border: .15em solid #301b29;
+  border-radius: .7em;
+  box-shadow: .23em .23em 0 #301b29;
+  color: #301b29;
+}
+.adda-poster b { font-size: 1.37em; }
+.adda-poster span { font-size: .7em; }
+.adda-poster strong { font-size: 2em; line-height: 1.2; }
+.adda-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .4em;
+  margin-block: .85em;
+}
+.adda-options button {
+  padding: .5em .15em;
+  border: 1px solid var(--ink);
+  border-radius: .65em;
+  font-size: .78em;
+  font-weight: 700;
+  text-align: center;
+  color: var(--ink);
+}
+.adda-options button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.adda-prompt {
+  display: grid;
+  align-content: start;
+  gap: .4em;
+  background: #fbe7e3;
+  padding: .75em;
+  border-radius: .7em;
+  font-size: .82em;
+  min-height: 5.6em;
+}
+.adda-prompt b { color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .adda-prompt { animation: adda-prompt-in .28s ease-out; }
+}
+@keyframes adda-prompt-in {
+  from { opacity: .5; transform: translateY(.3em); }
+  to { opacity: 1; transform: translateY(0); }
+}

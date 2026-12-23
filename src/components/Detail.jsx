@@ -61,12 +61,25 @@ export default function Detail() {
             <div className="story">
               <p className="lead">{project.description}</p>
               <TechBadges items={project.tech} />
+              {project.liveUrl && (
+                <>
+                  <h2>{t("Features", "ফিচার")}</h2>
+                  <ul className="live-project-features">
+                    {project.features.map((feature) => <li key={feature}>{feature}</li>)}
+                  </ul>
+                </>
+              )}
               <h2>{t("How it works", "কীভাবে কাজ করে")}</h2>
               <p>{project.approach}</p>
               <h2>{t("A closer look", "আরও একটু ভেতরে")}</h2>
               <p>{project.check}</p>
               <div className="actions">
-                <a className="button primary" href={github + "/" + project.repo}>
+                {project.liveUrl && (
+                  <a className="button primary" href={project.liveUrl} target="_blank" rel="noreferrer">
+                    {t("Live demo", "লাইভ ডেমো")} <FiArrowRight />
+                  </a>
+                )}
+                <a className={project.liveUrl ? "button secondary" : "button primary"} href={github + "/" + project.repo}>
                   <FiGithub />
                   {t("Repository", "রিপোজিটরি")}
                 </a>

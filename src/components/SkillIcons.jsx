@@ -7,6 +7,8 @@ import Xml from "devicons-react/icons/XmlOriginal";
 import Firebase from "devicons-react/icons/FirebaseOriginal";
 import ReactLogo from "devicons-react/icons/ReactOriginal";
 import Vite from "devicons-react/icons/VitejsOriginal";
+import Html5 from "devicons-react/icons/Html5Original";
+import Css3 from "devicons-react/icons/Css3Original";
 import { SiMaterialdesign } from "react-icons/si";
 
 const logos = {
@@ -19,6 +21,8 @@ const logos = {
   firebase: Firebase,
   react: ReactLogo,
   vite: Vite,
+  html5: Html5,
+  css3: Css3,
 };
 
 // All project badges and skill previews share one set of vector symbols and gradient IDs.

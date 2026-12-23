@@ -122,6 +122,27 @@ export const projects = [
     ],
     tryIt: "Add sample items to see the basket total. No orders are placed.",
   },
+  {
+    id: "adda-jomuk",
+    title: "Adda Jomuk",
+    category: "Social & party games",
+    platform: "Web",
+    repo: "adda-jomuk",
+    liveUrl: "https://addajomuk.vercel.app/",
+    accent: "#ffdf80",
+    ink: "#983145",
+    summary: "Bangla party games and a shared live billboard for 2–12 friends.",
+    description:
+      "I built Adda Jomuk to turn a gathering of friends into an interactive game night. Alongside Bangla party games, a playful poster maker lets friends take over a shared billboard and save or share their posters.",
+    tech: ["JavaScript", "Firebase", "HTML5", "CSS3"],
+    features: [
+      "Truth or Dare, group voting and a five-second challenge",
+      "Three extra games: mock court, anonymous replies and humorous sales pitches",
+      "Live billboard with photo posters, sharing and a six-post hall of fame",
+      "Animated transitions, sound feedback and responsive layouts",
+    ],
+    tryIt: "Choose a game to see a sample Bangla prompt. This preview does not post to the live billboard.",
+  },
 ];
 
 export const moreWork = [

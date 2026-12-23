@@ -19,6 +19,8 @@ const technologies = {
   React: ["react", "#61dafb"],
   Vite: ["vite", "#a28aff"],
   JavaScript: ["javascript", "#f4d83c"],
+  HTML5: ["html5", "#e34f26"],
+  CSS3: ["css3", "#1572b6"],
   Glide: ["glide", "#67df9b"],
   "REST API": ["api", "#63a2ff"],
 };
@@ -124,8 +126,13 @@ function ProjectDialog({ project, onClose }) {
             <button className="button secondary try-demo" onClick={showPreview}>
               {t("Try demo", "ডেমো দেখো")} <FiArrowDown aria-hidden />
             </button>
+            {project.liveUrl && (
+              <a className="button primary" href={project.liveUrl} target="_blank" rel="noreferrer">
+                {t("Live demo", "লাইভ ডেমো")} <FiArrowUpRight aria-hidden />
+              </a>
+            )}
             <a
-              className="button primary"
+              className={project.liveUrl ? "button secondary" : "button primary"}
               href={github + "/" + project.repo}
               target="_blank"
               rel="noreferrer"
@@ -231,7 +238,7 @@ export default function Projects() {
               </a>
             </div>
             <p>{project.summary}</p>
-            <TechBadges items={project.tech.slice(0, 3)} />
+            <TechBadges items={project.liveUrl ? project.tech : project.tech.slice(0, 3)} />
             <a
               href={link("/projects/" + project.id)}
               className="study-link text-link"
@@ -239,6 +246,11 @@ export default function Projects() {
             >
               {t("Read case study", "কেস স্টাডি পড়ো")} <FiArrowUpRight />
             </a>
+            {project.liveUrl && (
+              <a className="study-link text-link live-project-link" href={project.liveUrl} target="_blank" rel="noreferrer">
+                {t("Live demo", "লাইভ ডেমো")} <FiArrowUpRight aria-hidden />
+              </a>
+            )}
           </article>
         ))}
       </div>

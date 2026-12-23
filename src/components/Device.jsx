@@ -236,7 +236,41 @@ function Store() {
   );
 }
 
-const screens = { hisab: Hisab, nestify: Nestify, kotha: Chat, blood: Blood, tasks: Tasks, maiq: Store };
+const addaModes = [
+  ["সত্যি", "বন্ধুদের সঙ্গে তোর সবচেয়ে মজার স্মৃতি কোনটা?"],
+  ["ডেয়ার", "দশ সেকেন্ডে একটা মজার অভিনয় কর!"],
+  ["ভোটিং", "কে সবসময় আড্ডায় সবার শেষে আসে?"],
+  ["৫ সেকেন্ড", "পাঁচ সেকেন্ডে তিনটা বাংলা সিনেমার নাম বল!"],
+];
+
+function Adda() {
+  const [mode, select] = useState(0);
+  return (
+    <div className="adda-screen" lang="bn">
+      <div className="app-top">
+        Adda! <FiMessageCircle />
+      </div>
+      <div className="adda-poster">
+        <b>আড্ডা জমুক!</b>
+        <span>বন্ধুদের সঙ্গে মজার সময়</span>
+        <strong>🎉</strong>
+      </div>
+      <div className="adda-options">
+        {addaModes.map(([label], index) => (
+          <button key={label} aria-pressed={mode === index} onClick={() => select(index)}>{label}</button>
+        ))}
+      </div>
+      <div className="adda-prompt" aria-live="polite" key={mode}>
+        <b>{addaModes[mode][0]}</b>
+        <span>{addaModes[mode][1]}</span>
+      </div>
+    </div>
+  );
+}
+
+const screens = {
+  hisab: Hisab, nestify: Nestify, kotha: Chat, blood: Blood, tasks: Tasks, maiq: Store, "adda-jomuk": Adda,
+};
 
 export default function Device({ id, interactive = false }) {
   const Screen = screens[id];

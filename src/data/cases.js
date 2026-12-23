@@ -1,4 +1,28 @@
 export const cases = {
+  "adda-jomuk": {
+    code: "https://github.com/princesourov/adda-jomuk/blob/main/live-wall.js",
+    bn: {
+      category: "আড্ডা ও পার্টি গেম",
+      summary: "২–১২ জন বন্ধুর জন্য বাংলা পার্টি গেম ও সবার জন্য লাইভ বিলবোর্ড।",
+      description:
+        "বন্ধুদের আড্ডাকে আরও জমিয়ে তুলতে Adda Jomuk বানিয়েছি। বাংলা গেমগুলোর পাশাপাশি নাম ও ছবি দিয়ে মজার পোস্টার বানিয়ে সবাই যে বিলবোর্ড দেখতে পায়, সেখানে প্রকাশ ও শেয়ার করা যায়।",
+      features: [
+        "ট্রুথ অর ডেয়ার, গ্রুপ ভোটিং ও পাঁচ সেকেন্ড চ্যালেঞ্জ",
+        "আড্ডার আদালত, জবাব যুদ্ধ ও চাপাবাজের দোকান",
+        "ছবিসহ লাইভ বিলবোর্ড, পোস্টার শেয়ার ও সর্বশেষ ছয়টি পোস্টের হল অফ ফেম",
+        "অ্যানিমেশন, সাউন্ড এবং মোবাইল-ফ্রেন্ডলি ডিজাইন",
+      ],
+      tryIt: "একটি গেম বেছে নমুনা প্রশ্ন দেখো। এই প্রিভিউ থেকে লাইভ বিলবোর্ডে পোস্ট হয় না।",
+    },
+    approach: [
+      "The games run in vanilla JavaScript on one shared device. The billboard renders posters with Canvas, uses Firebase anonymous sign-in for posting and listens for Firestore updates in real time. A transaction increments the shared post number and keeps the latest six slots.",
+      "গেমগুলো একটি ফোনেই ভ্যানিলা JavaScript দিয়ে চলে। বিলবোর্ডের পোস্টার Canvas-এ আঁকা হয়। পোস্ট করার সময় Firebase-এর অ্যানোনিমাস সাইন-ইন এবং Firestore-এর রিয়েল-টাইম লিসেনার ব্যবহার করেছি। ট্রানজ্যাকশনে পোস্টের নম্বর বাড়ে এবং সর্বশেষ ছয়টি স্লট রাখা হয়।",
+    ],
+    check: [
+      "Try the local prompt preview without sending any data. On the actual website, the live billboard shows newly published posters to connected visitors, and Firebase rules restrict deletion to the post owner.",
+      "নমুনা প্রিভিউতে কোনো তথ্য পাঠানো ছাড়াই গেমের প্রশ্ন দেখো। মূল ওয়েবসাইটে নতুন পোস্টার সংযুক্ত দর্শকদের বিলবোর্ডে দেখা যায় এবং Firebase রুলসে শুধু পোস্টের মালিককে মুছে ফেলার অনুমতি দেওয়া হয়েছে।",
+    ],
+  },
   hisab: {
     code: "https://github.com/princesourov/Amar-Taka/blob/master/app/src/test/java/com/hisab/app/domain/ReportCalculatorTest.kt",
     bn: {
